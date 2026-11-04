@@ -106,7 +106,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
     evidence: [
       { claim: 'Launch week', value: '1,422 visitors · 5,960 page views', context: 'first seven days on Vercel Web Analytics, 4–11 Oct 2026; peak of 536 visitors on 8 Oct, the day after the launch post', source: { label: 'launch post', href: 'https://www.linkedin.com/posts/gativarshney_contributable-ugcPost-7513287005661855744-y1lu/' } },
-      { claim: 'Visitors to date', value: '2K+ visitors · 8K+ page views', context: 'Vercel Web Analytics since launch on 4 Oct 2026; about 100 visitors a day once the launch peak passed', source: { label: 'live app', href: APP } },
+      { claim: 'Visitors to date', value: '2.5K+ visitors · 11K+ page views', context: 'Vercel Web Analytics since launch on 4 Oct 2026; about 100 visitors a day once the launch peak passed', source: { label: 'live app', href: APP } },
       { claim: 'Launch post', value: '87K+ impressions', context: '330+ reactions and 35+ comments on the LinkedIn announcement, as of 15 Oct 2026', source: { label: 'LinkedIn', href: 'https://www.linkedin.com/posts/gativarshney_contributable-ugcPost-7513287005661855744-y1lu/' } },
       { claim: 'Index size', value: '1,575 repositories', context: '253 GSoC organisations from 2024 to 2026, 111 languages; live status on 2026-10-04', source: { label: 'live status API', href: `${APP}/api/v1/status` } },
       { claim: 'Freshness', value: 'sweep 4× an hour', context: 'every indexed repository was refreshed within two days on 2026-10-04; each run spends one hour’s allowance, stalest first', source: { label: 'status page', href: `${APP}/status` } },
