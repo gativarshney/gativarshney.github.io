@@ -5,7 +5,7 @@ export const site = {
   description:
     'Gati Varshney is a final-year CS student and Google Summer of Code 2026 contributor with The Linux Foundation. Developer tools and data systems, measured honestly.',
   email: 'gativarshney01@gmail.com',
-  location: 'India · IST · open to relocation',
+  location: 'Bengaluru, India · IST · open to relocation',
   updated: '2026-09-30',
   links: {
     github: 'https://github.com/gativarshney',
