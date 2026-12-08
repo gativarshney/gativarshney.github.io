@@ -332,18 +332,24 @@ async function initPage() {
       const nums = Array.from(wrap.querySelectorAll<HTMLElement>('[data-node]'));
       if (!nums.length) return;
       const rail = wrap.querySelector<HTMLElement>('.rail');
+      // Layout positions, not getBoundingClientRect: the nodes slide in on reveal, and a rail measured
+      // mid-slide would start and end that far below them.
+      const centre = (n: HTMLElement) => {
+        const dot = n.querySelector<HTMLElement>('.node') ?? n;
+        let y = dot.offsetHeight / 2;
+        for (let el: HTMLElement | null = dot; el && el !== wrap; el = el.offsetParent as HTMLElement | null) y += el.offsetTop;
+        return y;
+      };
+      let ys = nums.map(centre);
       const place = () => {
-        const wr = wrap.getBoundingClientRect();
-        const first = nums[0].getBoundingClientRect();
-        const last = nums[nums.length - 1].getBoundingClientRect();
-        wrap.style.setProperty('--rail-top', `${first.top - wr.top + 19}px`);
-        wrap.style.setProperty('--rail-bottom', `${wr.bottom - (last.top + 19)}px`);
+        ys = nums.map(centre);
+        wrap.style.setProperty('--rail-top', `${ys[0]}px`);
+        wrap.style.setProperty('--rail-bottom', `${wrap.offsetHeight - ys[ys.length - 1]}px`);
       };
       place();
       const fractions = () => {
-        if (!rail) return nums.map(() => 0);
-        const rr = rail.getBoundingClientRect();
-        return nums.map((n) => Math.min(1, Math.max(0, (n.getBoundingClientRect().top + 19 - rr.top) / Math.max(1, rr.height))));
+        const span = Math.max(1, ys[ys.length - 1] - ys[0]);
+        return ys.map((y) => Math.min(1, Math.max(0, (y - ys[0]) / span)));
       };
       let fr = fractions();
       ScrollTrigger.create({
