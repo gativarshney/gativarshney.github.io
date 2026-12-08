@@ -31,7 +31,6 @@
   --warn: oklch(58% 0.13 70);
   --ok: oklch(55% 0.13 160);
 
-  --cursor: #fff;
   --grain-blend: multiply;
   --grain-opacity: 0.055;
 
@@ -247,23 +246,20 @@ html.js [data-anim] { visibility: hidden; animation: anim-fallback 0s 1s forward
   0% { transform: translate(0, 0); } 20% { transform: translate(-4%, 3%); } 40% { transform: translate(3%, -5%); }
   60% { transform: translate(-2%, 6%); } 80% { transform: translate(5%, -2%); } 100% { transform: translate(0, 0); }
 }
-.cursor { position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; mix-blend-mode: difference; opacity: 0; }
-.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--cursor); }
-.cursor-ring {
-  width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
-  border: 1px solid var(--cursor); display: grid; place-items: center;
-  transition: transform 0.45s var(--ease-out), background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
-}
-.cursor-ring span {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: #000; opacity: 0; transform: scale(0.6); transition: opacity 0.25s var(--ease-out), transform 0.35s var(--ease-out);
-}
-html.cursor-hover .cursor-ring { transform: scale(1.5); background: rgb(255 255 255 / 0.12); }
-html.cursor-hover .cursor-dot { transform: scale(0.5); }
-html.cursor-label .cursor-ring { transform: scale(2.3); background: var(--cursor); border-color: var(--cursor); }
-html.cursor-label .cursor-ring span { opacity: 1; transform: scale(1); }
-html.cursor-label .cursor-dot { transform: scale(0); }
-html.cursor-down .cursor-ring { transform: scale(0.85); }
+/* One white ball blended with exclusion, so it inverts whatever it passes over in either theme.
+   The wrapper only moves (set every frame from script, so it carries no CSS transition);
+   the ball only scales, with its own transition. */
+.cursor { position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; mix-blend-mode: exclusion; opacity: 0; will-change: transform; }
+.cursor-ball { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; background: #fff; transform: scale(0.25); transition: transform 0.35s var(--ease-out); }
+.cursor-text { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(0.6); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: #000; opacity: 0; transition: opacity 0.2s var(--ease-out), transform 0.35s var(--ease-out); }
+html.cursor-hover .cursor-ball { transform: scale(0.9); }
+html.cursor-label .cursor { mix-blend-mode: normal; } /* a label must stay readable over busy text, so this state is drawn solid */
+html.cursor-label .cursor-ball { transform: scale(1.75); background: var(--ink); }
+html.cursor-label .cursor-text { color: var(--bg); }
+html.cursor-label .cursor-text { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+html.cursor-down .cursor-ball { transform: scale(0.18); }
+html.cursor-down.cursor-hover .cursor-ball { transform: scale(0.75); }
+html.cursor-down.cursor-label .cursor-ball { transform: scale(1.6); }
 
 /* ------------------------------------------------------------------
    View transitions

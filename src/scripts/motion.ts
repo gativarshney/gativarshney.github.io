@@ -30,22 +30,19 @@ let cursorReady = false;
 function initCursor() {
   if (cursorReady || reduced || !finePointer) return;
   const root = document.querySelector<HTMLElement>('.cursor');
-  const dot = document.querySelector<HTMLElement>('.cursor-dot');
-  const ring = document.querySelector<HTMLElement>('.cursor-ring');
-  const label = ring?.querySelector<HTMLElement>('span');
-  if (!root || !dot || !ring || !label) return;
+  const label = root?.querySelector<HTMLElement>('.cursor-text');
+  if (!root || !label) return;
   cursorReady = true;
   html.classList.add('has-cursor');
 
-  const dx = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3.out' });
-  const dy = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3.out' });
-  const rx = gsap.quickTo(ring, 'x', { duration: 0.38, ease: 'power3.out' });
-  const ry = gsap.quickTo(ring, 'y', { duration: 0.38, ease: 'power3.out' });
+  // a short expo glide: close behind the pointer, never lagging it
+  const mx = gsap.quickTo(root, 'x', { duration: 0.32, ease: 'expo.out' });
+  const my = gsap.quickTo(root, 'y', { duration: 0.32, ease: 'expo.out' });
 
   let shown = false;
   window.addEventListener('mousemove', (e) => {
-    if (!shown) { shown = true; gsap.to(root, { opacity: 1, duration: 0.4 }); }
-    dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
+    if (!shown) { shown = true; gsap.set(root, { x: e.clientX, y: e.clientY }); gsap.to(root, { opacity: 1, duration: 0.3 }); }
+    mx(e.clientX); my(e.clientY);
     const t = e.target as HTMLElement | null;
     const labelTarget = t?.closest<HTMLElement>('[data-cursor]');
     const hoverTarget = t?.closest('a, button, summary, [data-magnetic]');

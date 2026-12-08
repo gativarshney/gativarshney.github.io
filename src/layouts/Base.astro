@@ -73,8 +73,8 @@ const ogImage = new URL(`${image ?? '/og-default.png'}?v=2`, Astro.site).href;
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div class="cursor" aria-hidden="true" transition:persist="cursor">
-      <div class="cursor-ring"><span></span></div>
-      <div class="cursor-dot"></div>
+      <div class="cursor-ball"></div>
+      <span class="cursor-text"></span>
     </div>
     <div class="grain" aria-hidden="true" transition:persist="grain"></div>
     <Wipe />
