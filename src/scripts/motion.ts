@@ -35,15 +35,45 @@ function initCursor() {
   cursorReady = true;
   html.classList.add('has-cursor');
 
+  const shape = root.querySelector<HTMLElement>('.cursor-shape');
+
   // a short expo glide: close behind the pointer, never lagging it
   const mx = gsap.quickTo(root, 'x', { duration: 0.32, ease: 'expo.out' });
   const my = gsap.quickTo(root, 'y', { duration: 0.32, ease: 'expo.out' });
 
+  // the ball stretches along its direction of travel and settles back to a circle when it stops
+  if (shape) {
+    let px = 0, py = 0, stretch = 0, angle = 0;
+    gsap.ticker.add(() => {
+      const x = gsap.getProperty(root, 'x') as number, y = gsap.getProperty(root, 'y') as number;
+      const vx = x - px, vy = y - py; px = x; py = y;
+      const speed = Math.hypot(vx, vy);
+      const sticking = html.classList.contains('cursor-stick') || html.classList.contains('cursor-label');
+      const target = sticking ? 0 : Math.min(speed / 60, 0.35);
+      stretch += (target - stretch) * 0.25;
+      if (speed > 0.5) angle = Math.atan2(vy, vx) * 180 / Math.PI;
+      shape.style.transform = `rotate(${angle}deg) scale(${1 + stretch}, ${1 - stretch * 0.6})`;
+    });
+  }
+
+  // round icon buttons (search, theme, menu) catch the ball: it sits on their centre and covers them
+  const stickSel = '.theme, .menu-btn, .kbtn, [data-cursor-stick]';
+
   let shown = false;
   window.addEventListener('mousemove', (e) => {
     if (!shown) { shown = true; gsap.set(root, { x: e.clientX, y: e.clientY }); gsap.to(root, { opacity: 1, duration: 0.3 }); }
-    mx(e.clientX); my(e.clientY);
     const t = e.target as HTMLElement | null;
+    const stick = t?.closest<HTMLElement>(stickSel);
+    if (stick && stick.offsetWidth <= 64) {
+      const r = stick.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      mx(cx + (e.clientX - cx) * 0.2); my(cy + (e.clientY - cy) * 0.2);
+      root.style.setProperty('--stick', String((Math.max(r.width, r.height) + 6) / 48));
+      html.classList.add('cursor-stick');
+    } else {
+      mx(e.clientX); my(e.clientY);
+      html.classList.remove('cursor-stick');
+    }
     const labelTarget = t?.closest<HTMLElement>('[data-cursor]');
     const hoverTarget = t?.closest('a, button, summary, [data-magnetic]');
     if (labelTarget && labelTarget.dataset.cursor) {
@@ -52,7 +82,7 @@ function initCursor() {
       html.classList.remove('cursor-hover');
     } else {
       html.classList.remove('cursor-label');
-      html.classList.toggle('cursor-hover', !!hoverTarget);
+      html.classList.toggle('cursor-hover', !!hoverTarget && !stick);
     }
   }, { passive: true });
   window.addEventListener('mousedown', () => html.classList.add('cursor-down'));

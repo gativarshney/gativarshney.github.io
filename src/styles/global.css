@@ -250,9 +250,12 @@ html.js [data-anim] { visibility: hidden; animation: anim-fallback 0s 1s forward
    The wrapper only moves (set every frame from script, so it carries no CSS transition);
    the ball only scales, with its own transition. */
 .cursor { position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; mix-blend-mode: exclusion; opacity: 0; will-change: transform; }
+.cursor-shape { position: absolute; left: 0; top: 0; will-change: transform; }
 .cursor-ball { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; background: #fff; transform: scale(0.25); transition: transform 0.35s var(--ease-out); }
 .cursor-text { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(0.6); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: #000; opacity: 0; transition: opacity 0.2s var(--ease-out), transform 0.35s var(--ease-out); }
 html.cursor-hover .cursor-ball { transform: scale(0.9); }
+html.cursor-stick .cursor-ball { transform: scale(var(--stick, 1)); }
+html.cursor-down.cursor-stick .cursor-ball { transform: scale(calc(var(--stick, 1) * 0.85)); }
 html.cursor-label .cursor { mix-blend-mode: normal; } /* a label must stay readable over busy text, so this state is drawn solid */
 html.cursor-label .cursor-ball { transform: scale(1.75); background: var(--ink); }
 html.cursor-label .cursor-text { color: var(--bg); }
