@@ -18,6 +18,7 @@ export const site = {
       'https://medium.com/@gativarshney/gsoc-2026-final-report-ai-driven-printer-compatibility-recommendation-portal-9283d6fe2a5c',
     gsocProject: 'https://summerofcode.withgoogle.com/programs/2026/projects/k0bZOR1y',
     commits: 'https://github.com/OpenPrinting/openprinting.github.io/commits?author=gativarshney',
+    libcupsfiltersPrs: 'https://github.com/OpenPrinting/libcupsfilters/pulls?q=is%3Apr+author%3Agativarshney+is%3Amerged',
     hallOfFame: 'https://openprinting.github.io/hall-of-fame',
     openprintingSite: 'https://openprinting.github.io/',
     openprintingRepo: 'https://github.com/OpenPrinting/openprinting.github.io',
@@ -60,6 +61,7 @@ export type Entry = {
 const OP = 'https://github.com/OpenPrinting/openprinting.github.io/pull/';
 const STAGING = 'https://github.com/rudra-iitm/openprinting.github.io/pull/';
 const OPC = 'https://github.com/OpenPrinting/openprinting.github.io/commit/';
+const LCF = 'https://github.com/OpenPrinting/libcupsfilters/pull/';
 
 /* ------------------------------------------------------------------ */
 /* Professional journey: the three milestones, in order                */
@@ -71,11 +73,11 @@ export const milestones: Entry[] = [
     kicker: 'Open Source Developer · The Linux Foundation',
     period: 'Nov 2025 – Aug 2026',
     status: { label: 'Hall of Fame', tone: 'accent' },
-    tags: ['Next.js', 'TypeScript', 'static generation', 'CI'],
+    tags: ['Next.js', 'TypeScript', 'static generation', 'CI', 'C'],
     summary:
-      'Where the journey starts. OpenPrinting maintains the printing stack behind every Linux desktop, and its website was being rebuilt from Jekyll into a statically exported Next.js site. I built the author system, migrated 200+ posts, shipped the site’s build-time search with no search server, rebuilt the homepage, and traced a production 404 to a config generated at deploy time. Over time the project lead began bringing me in for site work and technical review.',
+      'Where the journey starts. OpenPrinting maintains the printing stack behind every Linux desktop, and its website was being rebuilt from Jekyll into a statically exported Next.js site. I built the author system, migrated 200+ posts, shipped the site’s build-time search with no search server, rebuilt the homepage, and traced a production 404 to a config generated at deploy time. Over time the project lead began bringing me in for site work and technical review. In December 2026 I also fixed how page counts and copies are written into raster print jobs in libcupsfilters, the C library CUPS uses to print.',
     evidence: [
-      { value: '18', label: 'pull requests merged' },
+      { value: '22', label: 'pull requests merged' },
       { value: '200+', label: 'posts migrated' },
       { value: '0', label: 'search servers' },
     ],
@@ -83,6 +85,7 @@ export const milestones: Entry[] = [
       { label: 'Open source', href: '/open-source/' },
       { label: 'Search case study', href: '/work/openprinting-search/' },
       { label: 'My commits in production', href: site.links.commits, external: true },
+      { label: 'libcupsfilters PRs', href: site.links.libcupsfiltersPrs, external: true, icon: 'github' },
       { label: 'Hall of Fame', href: site.links.hallOfFame, external: true },
     ],
     visual: 'openprinting',
@@ -246,7 +249,7 @@ export const studies: Entry[] = [...projects, ...workStudies];
 /* ------------------------------------------------------------------ */
 /* OpenPrinting pull requests, grouped by what they built              */
 /* ------------------------------------------------------------------ */
-export type PR = { n: number; title: string; href: string; state: 'merged' | 'open'; repo: 'production' | 'staging' };
+export type PR = { n: number; title: string; href: string; state: 'merged' | 'open'; repo: 'production' | 'staging' | 'libcupsfilters' };
 export const prGroups: { area: string; when: string; note: string; prs: PR[]; gsoc?: boolean; link?: { l: string; h: string }; shot?: 'search' | 'home' }[] = [
   {
     area: 'Author system',
@@ -308,6 +311,17 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
       { n: 230, title: 'Add a site-wide natural-language printer assistant', href: `${OP}230`, state: 'merged', repo: 'production' },
       { n: 236, title: 'Document printer compatibility recommendations for the Foomatic directory', href: `${OP}236`, state: 'merged', repo: 'production' },
       { n: 249, title: 'Document the site-wide printer assistant', href: `${OP}249`, state: 'merged', repo: 'production' },
+    ],
+  },
+  {
+    area: 'libcupsfilters, in C',
+    when: 'Dec 2026',
+    note: 'The C library CUPS uses to turn documents into printer raster. Ghostscript, pdftoraster and pclmtoraster now write the true page count and copy count into PWG and Apple Raster headers, where some printers had been rejecting jobs or printing one copy. All four merged by the maintainer.',
+    prs: [
+      { n: 439, title: 'ghostscript: Set page count in PWG/Apple Raster header with PPD', href: `${LCF}439`, state: 'merged', repo: 'libcupsfilters' },
+      { n: 442, title: 'pdftoraster, pclmtoraster: Set page count in PWG/Apple Raster header', href: `${LCF}442`, state: 'merged', repo: 'libcupsfilters' },
+      { n: 443, title: 'pclmtoraster: Initialize filter data before use', href: `${LCF}443`, state: 'merged', repo: 'libcupsfilters' },
+      { n: 444, title: 'pdftoraster: Read pdftopdf comments from the temporary file', href: `${LCF}444`, state: 'merged', repo: 'libcupsfilters' },
     ],
   },
 ];
@@ -405,5 +419,5 @@ export const recommendations: Recommendation[] = [
 export const record = [
   { k: 'Summer 2026', v: 'Google Summer of Code · The Linux Foundation', m: 'printer recommendations + NL assistant · merged upstream', logos: ['gsoc', 'lf'] },
   { k: 'Sep 2026 · International · Remote', v: 'Software Engineer Intern · Quin Que', m: 'Rapilogi · warehouse reception management', logos: ['qq'] },
-  { k: 'Nov 2025 – Aug 2026', v: 'Open Source Developer · OpenPrinting', m: '18 pull requests merged · Hall of Fame', logos: ['op'] },
+  { k: 'Nov 2025 – Aug 2026', v: 'Open Source Developer · OpenPrinting', m: '22 pull requests merged · Hall of Fame', logos: ['op'] },
 ];

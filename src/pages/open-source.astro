@@ -20,13 +20,13 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
   <section class="wrap head">
     <div>
       <p class="eyebrow" data-reveal>Index · Open Source</p>
-      <h1 class="display" data-split-words data-anim>Ten months inside<br /><em>one production codebase.</em></h1>
-      <p class="lede" data-reveal="0.1">OpenPrinting maintains the printing stack used by every Linux desktop. Its website was being rebuilt from Jekyll into a statically exported Next.js site on GitHub Pages. I joined the rebuild as an open source developer in November 2025 and stayed through Google Summer of Code 2026.</p>
+      <h1 class="display" data-split-words data-anim>Inside OpenPrinting,<br /><em>from the website to C.</em></h1>
+      <p class="lede" data-reveal="0.1">OpenPrinting maintains the printing stack used by every Linux desktop. Its website was being rebuilt from Jekyll into a statically exported Next.js site on GitHub Pages. I joined the rebuild as an open source developer in November 2025 and stayed through Google Summer of Code 2026. In December 2026 I also fixed raster bugs in libcupsfilters, the C library CUPS uses to print.</p>
       <blockquote data-reveal="0.15">
         <p class="display q">“Author system, content migration, site search, and the homepage.”</p>
         <cite class="mono">— <a class="u" href={site.links.hallOfFame} target="_blank" rel="noopener">OpenPrinting Hall of Fame</a></cite>
       </blockquote>
-      <p class="links" data-reveal="0.15"><a class="u" href={site.links.openprintingSite} target="_blank" rel="noopener">openprinting.github.io ↗</a><a class="u" href={site.links.openprintingRepo} target="_blank" rel="noopener">repository ↗</a><a class="u" href={site.links.commits} target="_blank" rel="noopener">my commits ↗</a></p>
+      <p class="links" data-reveal="0.15"><a class="u" href={site.links.openprintingSite} target="_blank" rel="noopener">openprinting.github.io ↗</a><a class="u" href={site.links.openprintingRepo} target="_blank" rel="noopener">repository ↗</a><a class="u" href={site.links.commits} target="_blank" rel="noopener">my commits ↗</a><a class="u" href={site.links.libcupsfiltersPrs} target="_blank" rel="noopener">libcupsfilters PRs ↗</a></p>
     </div>
     <div class="logo-card" data-reveal="0.2" data-tilt="3">
       <div class="bubbles"><Logo src={opLogo} alt="OpenPrinting" tone="op" size={96} /></div>
@@ -42,7 +42,7 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
         <p class="eyebrow" data-reveal>01 — Pull requests</p>
         <h2 class="display" data-split-words data-anim>Reviewed, merged,<br /><em>all of it.</em></h2>
       </div>
-      <p data-reveal="0.15">18 pull requests merged through maintainer review. The site was rebuilt in a staging repository and promoted to production, so 13 of them were reviewed and merged there and now appear in the production repository’s history under my name; the trailing-slash fix and the four Google Summer of Code pull requests went straight to production.</p>
+      <p data-reveal="0.15">22 pull requests merged through maintainer review: 18 on the website and 4 in libcupsfilters. The site was rebuilt in a staging repository and promoted to production, so 13 of them were reviewed and merged there and now appear in the production repository’s history under my name; the trailing-slash fix and the four Google Summer of Code pull requests went straight to production.</p>
     </div>
     <div class="prgroups">
       {prGroups.map((g) => (
@@ -67,7 +67,7 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
                   <span class:list={['pill', 'mono', p.state]}>{p.state}</span>
                   <span class="mono num">#{p.n}</span>
                   <span class="pt">{p.title}</span>
-                  <span class="mono repo">{p.repo === 'production' ? 'OpenPrinting/openprinting.github.io' : 'staging → production'}</span>
+                  <span class="mono repo">{p.repo === 'production' ? 'OpenPrinting/openprinting.github.io' : p.repo === 'libcupsfilters' ? 'OpenPrinting/libcupsfilters' : 'staging → production'}</span>
                 </a>
               </li>
             ))}
@@ -75,7 +75,7 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
         </div>
       ))}
     </div>
-    <p class="more"><a class="btn" href={site.links.commits} target="_blank" rel="noopener" data-magnetic="0.3">All 18 merged, in production history <span class="arr">↗</span></a></p>
+    <p class="more"><a class="btn" href={site.links.commits} target="_blank" rel="noopener" data-magnetic="0.3">All 18 website PRs, in production history <span class="arr">↗</span></a><a class="btn" href={site.links.libcupsfiltersPrs} target="_blank" rel="noopener" data-magnetic="0.3">All 4 libcupsfilters PRs <span class="arr">↗</span></a></p>
   </section>
 
   <!-- CERTIFICATES ---------------------------------------------------- -->
