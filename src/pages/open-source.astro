@@ -26,7 +26,7 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
         <p class="display q">“Author system, content migration, site search, and the homepage.”</p>
         <cite class="mono">— <a class="u" href={site.links.hallOfFame} target="_blank" rel="noopener">OpenPrinting Hall of Fame</a></cite>
       </blockquote>
-      <p class="links" data-reveal="0.15"><a class="u" href={site.links.openprintingSite} target="_blank" rel="noopener">openprinting.github.io ↗</a><a class="u" href={site.links.openprintingRepo} target="_blank" rel="noopener">repository ↗</a><a class="u" href={site.links.commits} target="_blank" rel="noopener">my commits ↗</a><a class="u" href={site.links.libcupsfiltersPrs} target="_blank" rel="noopener">libcupsfilters PRs ↗</a></p>
+      <p class="links" data-reveal="0.15"><a class="u" href={site.links.openprintingSite} target="_blank" rel="noopener">openprinting.github.io ↗</a><a class="u" href={site.links.openprintingRepo} target="_blank" rel="noopener">repository ↗</a><a class="u" href={site.links.commits} target="_blank" rel="noopener">my commits ↗</a><a class="u" href={site.links.libcupsfiltersPrs} target="_blank" rel="noopener">libcupsfilters PRs ↗</a><a class="u" href={site.links.reviewedPrs} target="_blank" rel="noopener">PRs I reviewed ↗</a></p>
     </div>
     <div class="logo-card" data-reveal="0.2" data-tilt="3">
       <div class="bubbles"><Logo src={opLogo} alt="OpenPrinting" tone="op" size={96} /></div>
@@ -134,6 +134,7 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
   .pill { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink-2); }
   .pill.merged { color: var(--ok); border-color: color-mix(in oklch, var(--ok) 55%, transparent); }
   .pill.open { color: var(--warn); border-color: color-mix(in oklch, var(--warn) 55%, transparent); }
+  .pill.reviewed { color: var(--accent); border-color: color-mix(in oklch, var(--accent) 55%, transparent); }
   .num { font-size: 12px; color: var(--ink-2); }
   .pt { font-size: 15px; }
   .repo { grid-column: 3; font-size: 10.5px; letter-spacing: 0.06em; color: var(--ink-3); text-transform: uppercase; }

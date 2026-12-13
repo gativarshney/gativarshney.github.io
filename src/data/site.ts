@@ -19,6 +19,7 @@ export const site = {
     gsocProject: 'https://summerofcode.withgoogle.com/programs/2026/projects/k0bZOR1y',
     commits: 'https://github.com/OpenPrinting/openprinting.github.io/commits?author=gativarshney',
     libcupsfiltersPrs: 'https://github.com/OpenPrinting/libcupsfilters/pulls?q=is%3Apr+author%3Agativarshney+is%3Amerged',
+    reviewedPrs: 'https://github.com/OpenPrinting/openprinting.github.io/pulls?q=is%3Apr+reviewed-by%3Agativarshney+-author%3Agativarshney',
     hallOfFame: 'https://openprinting.github.io/hall-of-fame',
     openprintingSite: 'https://openprinting.github.io/',
     openprintingRepo: 'https://github.com/OpenPrinting/openprinting.github.io',
@@ -249,7 +250,7 @@ export const studies: Entry[] = [...projects, ...workStudies];
 /* ------------------------------------------------------------------ */
 /* OpenPrinting pull requests, grouped by what they built              */
 /* ------------------------------------------------------------------ */
-export type PR = { n: number; title: string; href: string; state: 'merged' | 'open'; repo: 'production' | 'staging' | 'libcupsfilters' };
+export type PR = { n: number; title: string; href: string; state: 'merged' | 'open' | 'reviewed'; repo: 'production' | 'staging' | 'libcupsfilters' };
 export const prGroups: { area: string; when: string; note: string; prs: PR[]; gsoc?: boolean; link?: { l: string; h: string }; shot?: 'search' | 'home' }[] = [
   {
     area: 'Author system',
@@ -322,6 +323,15 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
       { n: 442, title: 'pdftoraster, pclmtoraster: Set page count in PWG/Apple Raster header', href: `${LCF}442`, state: 'merged', repo: 'libcupsfilters' },
       { n: 443, title: 'pclmtoraster: Initialize filter data before use', href: `${LCF}443`, state: 'merged', repo: 'libcupsfilters' },
       { n: 444, title: 'pdftoraster: Read pdftopdf comments from the temporary file', href: `${LCF}444`, state: 'merged', repo: 'libcupsfilters' },
+    ],
+  },
+  {
+    area: 'Reviews for other contributors',
+    when: 'Dec 2026',
+    note: 'Built and tested other contributors’ pull requests to the sponsors pages before merge. Both were merged by the maintainer the day of my review.',
+    prs: [
+      { n: 260, title: 'Sponsors: data-driven tiers and sponsors', href: `${OP}260`, state: 'reviewed', repo: 'production' },
+      { n: 266, title: 'Sponsors: keep payment amounts out of the published pages', href: `${OP}266`, state: 'reviewed', repo: 'production' },
     ],
   },
 ];
