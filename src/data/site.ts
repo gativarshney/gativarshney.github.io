@@ -72,7 +72,7 @@ export const milestones: Entry[] = [
     slug: 'openprinting',
     title: 'OpenPrinting',
     kicker: 'Open Source Developer · The Linux Foundation',
-    period: 'Nov 2025 – Aug 2026',
+    period: 'Nov 2025 – Present',
     status: { label: 'Hall of Fame', tone: 'accent' },
     tags: ['Next.js', 'TypeScript', 'static generation', 'CI', 'C'],
     summary:
@@ -429,5 +429,5 @@ export const recommendations: Recommendation[] = [
 export const record = [
   { k: 'Summer 2026', v: 'Google Summer of Code · The Linux Foundation', m: 'printer recommendations + NL assistant · merged upstream', logos: ['gsoc', 'lf'] },
   { k: 'Sep 2026 · International · Remote', v: 'Software Engineer Intern · Quin Que', m: 'Rapilogi · warehouse reception management', logos: ['qq'] },
-  { k: 'Nov 2025 – Aug 2026', v: 'Open Source Developer · OpenPrinting', m: '22 pull requests merged · Hall of Fame', logos: ['op'] },
+  { k: 'Nov 2025 – Present', v: 'Open Source Developer · OpenPrinting', m: '22 pull requests merged · Hall of Fame', logos: ['op'] },
 ];
