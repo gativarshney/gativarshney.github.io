@@ -25,6 +25,28 @@ function initLenis() {
 /* ------------------------------------------------------------------ */
 /* Custom cursor (created once, persists across page swaps)            */
 /* ------------------------------------------------------------------ */
+/* the hero's looping animations rest while it is off screen */
+let heroWatch: IntersectionObserver | null = null;
+function initHeroIdle() {
+  heroWatch?.disconnect();
+  html.classList.remove('hero-away');
+  const hero = document.querySelector('[data-hero]');
+  if (!hero || !('IntersectionObserver' in window)) return;
+  heroWatch = new IntersectionObserver(([en]) => html.classList.toggle('hero-away', !en.isIntersecting));
+  heroWatch.observe(hero);
+}
+
+/* Element boxes for the hover effects, remembered briefly: measuring on every mouse move forces a layout each time */
+const boxes = new WeakMap<Element, { t: number; r: DOMRect }>();
+function boxOf(el: Element) {
+  const now = performance.now();
+  const hit = boxes.get(el);
+  if (hit && now - hit.t < 180) return hit.r;
+  const r = el.getBoundingClientRect();
+  boxes.set(el, { t: now, r });
+  return r;
+}
+
 let cursorReady = false;
 
 function initCursor() {
@@ -48,8 +70,9 @@ function initCursor() {
       const x = gsap.getProperty(root, 'x') as number, y = gsap.getProperty(root, 'y') as number;
       const vx = x - px, vy = y - py; px = x; py = y;
       const speed = Math.hypot(vx, vy);
-      const sticking = html.classList.contains('cursor-stick') || html.classList.contains('cursor-label');
+      const sticking = root.classList.contains('is-stick') || root.classList.contains('is-label');
       const target = sticking ? 0 : Math.min(speed / 60, 0.35);
+      if (target === 0 && stretch < 0.002) { if (stretch !== 0) { stretch = 0; shape.style.transform = ''; } return; } // at rest: nothing to write
       stretch += (target - stretch) * 0.25;
       if (speed > 0.5) angle = Math.atan2(vy, vx) * 180 / Math.PI;
       shape.style.transform = `rotate(${angle}deg) scale(${1 + stretch}, ${1 - stretch * 0.6})`;
@@ -64,29 +87,29 @@ function initCursor() {
     if (!shown) { shown = true; gsap.set(root, { x: e.clientX, y: e.clientY }); gsap.to(root, { opacity: 1, duration: 0.3 }); }
     const t = e.target as HTMLElement | null;
     const stick = t?.closest<HTMLElement>(stickSel);
-    if (stick && stick.offsetWidth <= 64) {
-      const r = stick.getBoundingClientRect();
+    const r = stick ? boxOf(stick) : null;
+    if (stick && r && r.width <= 64) {
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       mx(cx + (e.clientX - cx) * 0.2); my(cy + (e.clientY - cy) * 0.2);
       root.style.setProperty('--stick', String((Math.max(r.width, r.height) + 6) / 48));
-      html.classList.add('cursor-stick');
+      root.classList.add('is-stick');
     } else {
       mx(e.clientX); my(e.clientY);
-      html.classList.remove('cursor-stick');
+      root.classList.remove('is-stick');
     }
     const labelTarget = t?.closest<HTMLElement>('[data-cursor]');
     const hoverTarget = t?.closest('a, button, summary, [data-magnetic]');
     if (labelTarget && labelTarget.dataset.cursor) {
       label.textContent = labelTarget.dataset.cursor;
-      html.classList.add('cursor-label');
-      html.classList.remove('cursor-hover');
+      root.classList.add('is-label');
+      root.classList.remove('is-hover');
     } else {
-      html.classList.remove('cursor-label');
-      html.classList.toggle('cursor-hover', !!hoverTarget && !stick);
+      root.classList.remove('is-label');
+      root.classList.toggle('is-hover', !!hoverTarget && !stick);
     }
   }, { passive: true });
-  window.addEventListener('mousedown', () => html.classList.add('cursor-down'));
-  window.addEventListener('mouseup', () => html.classList.remove('cursor-down'));
+  window.addEventListener('mousedown', () => root.classList.add('is-down'));
+  window.addEventListener('mouseup', () => root.classList.remove('is-down'));
   document.addEventListener('mouseleave', () => gsap.to(root, { opacity: 0, duration: 0.3 }));
   document.addEventListener('mouseenter', () => gsap.to(root, { opacity: 1, duration: 0.3 }));
 }
@@ -231,7 +254,7 @@ async function initPage() {
         const rx = gsap.quickTo(stage, 'rotationX', { duration: 1.1, ease: 'power3.out' });
         const ry = gsap.quickTo(stage, 'rotationY', { duration: 1.1, ease: 'power3.out' });
         hero.addEventListener('mousemove', (e) => {
-          const r = hero.getBoundingClientRect();
+          const r = boxOf(hero);
           const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
           const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
           layers.forEach((l) => { l.x(nx * l.d); l.y(ny * l.d); });
@@ -330,7 +353,7 @@ async function initPage() {
         let x: ((v: number) => void) | null = null, y: ((v: number) => void) | null = null;
         el.addEventListener('mousemove', (e) => {
           if (!x) { x = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' }); y = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' }); }
-          const r = el.getBoundingClientRect();
+          const r = boxOf(el);
           x((e.clientX - (r.left + r.width / 2)) * strength);
           y!((e.clientY - (r.top + r.height / 2)) * strength);
         });
@@ -345,7 +368,7 @@ async function initPage() {
         const rx = gsap.quickTo(el, 'rotationX', { duration: 0.7, ease: 'power3.out' });
         const ry = gsap.quickTo(el, 'rotationY', { duration: 0.7, ease: 'power3.out' });
         el.addEventListener('mousemove', (e) => {
-          const r = el.getBoundingClientRect();
+          const r = boxOf(el);
           const px = (e.clientX - r.left) / r.width - 0.5;
           const py = (e.clientY - r.top) / r.height - 0.5;
           ry(px * max * 2); rx(-py * max * 2);
@@ -372,6 +395,7 @@ async function initPage() {
         ys = nums.map(centre);
         wrap.style.setProperty('--rail-top', `${ys[0]}px`);
         wrap.style.setProperty('--rail-bottom', `${wrap.offsetHeight - ys[ys.length - 1]}px`);
+        rail?.style.setProperty('--rail-h', `${ys[ys.length - 1] - ys[0]}px`);
       };
       place();
       const fractions = () => {
@@ -383,7 +407,7 @@ async function initPage() {
         trigger: rail ?? wrap, start: 'top 58%', end: 'bottom 58%', scrub: 0.5,
         onRefresh: () => { place(); fr = fractions(); },
         onUpdate: (self) => {
-          wrap.style.setProperty('--p', self.progress.toFixed(4));
+          (rail ?? wrap).style.setProperty('--p', self.progress.toFixed(4));
           nums.forEach((n, i) => n.classList.toggle('is-on', self.progress >= fr[i] - 0.001));
         },
       });
@@ -428,14 +452,18 @@ async function initPage() {
       // the current section is the last one whose top has crossed the reading line
       const sections = links.map((a) => document.getElementById(a.dataset.snavLink!));
       let current = -1;
+      let tops: number[] = [];
+      const measure = () => { tops = sections.map((s) => (s ? s.getBoundingClientRect().top + window.scrollY : Infinity)); };
+      measure();
       ScrollTrigger.create({
         trigger: snavBody, start: 'top 60%', end: 'bottom 30%',
+        onRefresh: measure,
         onToggle: (self) => { snav.classList.toggle('is-on', self.isActive); if (!self.isActive) snav.classList.remove('is-open'); },
         onUpdate: (self) => {
           snav.style.setProperty('--sp', self.progress.toFixed(4));
-          const line = innerHeight * 0.55;
+          const line = self.scroll() + innerHeight * 0.55;
           let at = 0;
-          sections.forEach((s, k) => { if (s && s.getBoundingClientRect().top <= line) at = k; });
+          tops.forEach((top, k) => { if (top <= line) at = k; });
           if (at !== current) activate((current = at));
         },
       });
@@ -882,6 +910,7 @@ function boot() {
   initLightbox();
   initFrames();
   initCtaRows();
+  initHeroIdle();
   initPage();
 }
 
