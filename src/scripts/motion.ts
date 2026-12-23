@@ -277,11 +277,14 @@ async function initPage() {
        before the element enters the viewport, runs short, and is
        skipped entirely when the page is being scrolled fast.        */
     const FAST = 1800; // px/s; above this a reveal completes instantly
+    // Two passes. Creating a trigger measures the page, so doing it right after each style write would force
+    // a full layout per element; the writes all happen first and the triggers are created together afterwards.
+    const pending: (() => void)[] = [];
     const reveal = (trigger: Element, tween: gsap.core.Tween, start = 'top 100%') => {
-      ScrollTrigger.create({
+      pending.push(() => ScrollTrigger.create({
         trigger, start, once: true,
         onEnter: (self) => { if (Math.abs(self.getVelocity()) > FAST) tween.progress(1); else tween.play(); },
-      });
+      }));
     };
 
     document.querySelectorAll<HTMLElement>('[data-split-words]').forEach((el) => {
@@ -311,10 +314,11 @@ async function initPage() {
     document.querySelectorAll<HTMLElement>('[data-line]').forEach((el) => {
       reveal(el, gsap.fromTo(el, { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.9, ease: EASE, paused: true }), 'top 105%');
     });
+    pending.forEach((make) => make());
 
     /* a quote that reads itself in: words go from faint to full ink with the scroll */
     document.querySelectorAll<HTMLElement>('[data-read]').forEach((el) => {
-      gsap.fromTo(splitToWords(el), { opacity: 0.2 }, {
+      gsap.fromTo(splitToWords(el), { opacity: 0.5 }, { // faint before it is scrolled to, full ink once it is
         opacity: 1, ease: 'none', stagger: 0.12,
         scrollTrigger: { trigger: el, start: 'top 86%', end: 'bottom 58%', scrub: 0.4 },
       });
