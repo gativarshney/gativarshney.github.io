@@ -78,7 +78,7 @@ export const milestones: Entry[] = [
     summary:
       'The printing stack behind every Linux desktop. I rebuilt its website, shipped search with no server, and now fix its print libraries. The project lead brings me in for site work and review.',
     evidence: [
-      { value: '23', label: 'pull requests merged' },
+      { value: '25+', label: 'pull requests merged' },
       { value: '200+', label: 'posts migrated' },
       { value: '0', label: 'search servers' },
     ],
@@ -472,5 +472,5 @@ export const record = [
   { k: 'Summer 2026', v: 'Google Summer of Code · The Linux Foundation', m: 'printer recommendations + NL assistant · merged upstream', logos: ['gsoc', 'lf'] },
   { k: 'Nov 2026 – Present · Bengaluru', v: 'Software Engineer Intern · Aereo', m: 'drone and LiDAR data · current role', logos: ['aereo'] },
   { k: 'Sep 2026 · International · Remote', v: 'Software Engineer Intern · Quin Que', m: 'Rapilogi · warehouse reception management', logos: ['qq'] },
-  { k: 'Nov 2025 – Present', v: 'Open Source Developer · OpenPrinting', m: '23 pull requests merged · Hall of Fame', logos: ['op'] },
+  { k: 'Nov 2025 – Present', v: 'Open Source Developer · OpenPrinting', m: '25+ pull requests merged · Hall of Fame', logos: ['op'] },
 ];
