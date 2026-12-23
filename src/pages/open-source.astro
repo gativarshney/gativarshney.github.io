@@ -35,6 +35,16 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
     </div>
   </section>
 
+  <!-- NUMBERS ---------------------------------------------------------- -->
+  <section class="wrap">
+    <ul class="nums" data-reveal-group="0.08">
+      <li><span class="stat" data-count="22">22</span><span class="lab mono">pull requests merged</span></li>
+      <li><span class="stat" data-count="2">2</span><span class="lab mono">codebases: website and print stack</span></li>
+      <li><span class="stat" data-count="2">2</span><span class="lab mono">reviews, both merged</span></li>
+      <li><span class="stat" data-count="200" data-suffix="+">200+</span><span class="lab mono">posts migrated</span></li>
+    </ul>
+  </section>
+
   <!-- PULL REQUESTS --------------------------------------------------- -->
   <section class="wrap section">
     <div class="shead">
@@ -45,10 +55,10 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
       <p data-reveal="0.15">22 merged through maintainer review: 18 on the website, 4 in libcupsfilters.</p>
     </div>
     <div class="prgroups">
-      {prGroups.map((g) => (
+      {prGroups.map((g, i) => (
         <div class="prg" data-reveal>
           <div class="prg-head">
-            <p class="mono when">{g.when}</p>
+            <p class="mono when"><span class="idx">{String(i + 1).padStart(2, '0')}</span>{g.when}<span class="cnt">{g.prs.length} {g.prs.length === 1 ? 'PR' : 'PRs'}</span></p>
             <h3>{g.area}</h3>
             {g.gsoc && (
               <p class="orgs">
@@ -60,7 +70,7 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
             {g.shot === 'search' && (<div class="gshot"><Preview url={site.links.openprintingSite} title="The search overlay on openprinting.github.io" image={searchSnap} alt="OpenPrinting search overlay open over the homepage, with OpenPrinting and Foomatic Lookup Site scopes and a Cmd/Ctrl+K shortcut" ratio="16 / 8" label="openprinting.github.io · Cmd/Ctrl + K" /><p class="mono cap">The search overlay: two scopes, keyboard-first, served from a build-time index.</p></div>)}
             {g.shot === 'home' && (<div class="gshot"><Preview url={site.links.openprintingSite} title="The OpenPrinting homepage" image={homeSnap} alt="The OpenPrinting homepage in its light theme: the OpenPrinting wordmark over a colour-swatch fan, with Learn More and Find a Printer buttons and the Latest News section below" ratio="16 / 9" label="openprinting.github.io · light theme" /><p class="mono cap">The homepage I rebuilt, in its light theme.</p></div>)}
           </div>
-          <ul class="prs">
+          <ul class="prs" data-reveal-group="0.06">
             {g.prs.map((p) => (
               <li>
                 <a href={p.href} target="_blank" rel="noopener" class="pr" data-cursor="Open">
@@ -109,6 +119,16 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
 <style>
   .head { padding-top: clamp(130px, 18vh, 200px); display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 48px; align-items: start; }
   .head h1 { font-size: clamp(48px, 7.4vw, 112px); margin: 20px 0 28px; }
+  /* a soft accent glow behind the heading */
+  .head { position: relative; isolation: isolate; }
+  .head::before { content: ''; position: absolute; z-index: -1; left: -12%; top: 6%; width: 70%; height: 80%; background: radial-gradient(closest-side, var(--accent-glow), transparent 70%); opacity: 0.5; filter: blur(40px); pointer-events: none; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin-top: clamp(48px, 6vw, 80px); }
+  .nums li { padding: 30px 24px 28px 0; display: grid; gap: 10px; align-content: start; border-right: 1px solid var(--hair); }
+  .nums li:not(:first-child) { padding-left: 24px; }
+  .nums li:last-child { border-right: 0; }
+  .nums .stat { font-size: clamp(48px, 6vw, 92px); }
+  .nums li:first-child .stat { color: var(--accent); }
+  .nums .lab { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); line-height: 1.5; }
   .head .lede { max-width: 760px; }
   blockquote { margin: 40px 0 0; padding-left: 24px; border-left: 2px solid var(--accent); max-width: 760px; }
   .q { font-size: clamp(22px, 2.4vw, 32px); font-weight: 300; font-style: italic; line-height: 1.25; }
@@ -123,7 +143,7 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
 
   .prgroups { display: grid; gap: 0; border-top: 1px solid var(--hair); }
   .prg { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; padding: 32px 0; border-bottom: 1px solid var(--hair); }
-  .prg h3 { font-size: 20px; font-weight: 500; margin-bottom: 8px; }
+  .prg h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 8px; }
   .prg .muted { font-size: 15px; max-width: 420px; }
   .prg > * { min-width: 0; } /* a screenshot in a group must not widen the column on phones */
   .gshot { margin-top: 20px; max-width: 440px; }
@@ -139,7 +159,11 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
   .pt { font-size: 15px; }
   .repo { grid-column: 3; font-size: 10.5px; letter-spacing: 0.06em; color: var(--ink-3); text-transform: uppercase; }
 
-  .when { font-size: 12px; color: var(--ink-2); margin-bottom: 8px; }
+  .when { font-size: 12px; color: var(--ink-2); margin-bottom: 10px; display: flex; align-items: baseline; gap: 12px; }
+  .idx { font-family: var(--font-display); font-size: 30px; line-height: 1; letter-spacing: -0.02em; color: var(--accent); }
+  .cnt { margin-left: auto; padding: 3px 9px; border: 1px solid var(--hair); border-radius: 999px; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+  /* desktop: a group's heading stays in view while its list scrolls past */
+  @media (min-width: 861px) { .prg-head { position: sticky; top: 108px; align-self: start; } }
   .orgs { display: flex; align-items: center; gap: 12px; margin: 6px 0 12px; }
   .orgs .gsoc { height: 20px; width: auto; padding: 8px 12px; border-radius: 999px; background: oklch(98% 0.01 75); border: 1px solid oklch(78% 0.14 70 / 0.5); box-sizing: content-box; }
   .more { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -148,6 +172,11 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
   @media (max-width: 1024px) { .head { grid-template-columns: 1fr; } .logo-card { margin-top: 0; width: 240px; } }
   @media (max-width: 860px) {
     .prg { grid-template-columns: 1fr; gap: 16px; }
+    .nums { grid-template-columns: 1fr 1fr; }
+    .nums li { padding: 22px 16px 20px 0; }
+    .nums li:nth-child(2n) { border-right: 0; padding-left: 16px; }
+    .nums li:nth-child(2n + 1) { padding-left: 0; }
+    .nums li:nth-child(-n + 2) { border-bottom: 1px solid var(--hair); }
     .pr { grid-template-columns: auto 1fr; }
     .pr .pt { grid-column: 1 / -1; }
     .pr .repo { grid-column: 1 / -1; }
