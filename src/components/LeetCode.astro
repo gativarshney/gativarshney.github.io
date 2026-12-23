@@ -36,7 +36,7 @@ const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB'
 <style>
   .lc { margin-top: 18px; max-width: 860px; }
   .lc.wide { max-width: none; margin-top: 0; }
-  .lc.wide .badges { grid-template-columns: repeat(8, 1fr); }
+  .lc.wide .badges { grid-template-columns: repeat(9, 1fr); }
   .knight { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; padding: 22px 26px; border: 1px solid var(--hair); border-radius: 16px; background: var(--bg-2); transform: perspective(1000px); transition: border-color 0.4s, box-shadow 0.6s var(--ease-out); box-shadow: 0 1px 0 0 oklch(100% 0 0 / 0.5) inset; }
   .knight:hover { border-color: var(--hair-strong); box-shadow: 0 1px 0 0 oklch(100% 0 0 / 0.5) inset, 0 24px 48px -28px oklch(0% 0 0 / 0.4); }
   .kb { width: 84px; height: 84px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, oklch(100% 0 0 / 0.9), transparent 60%), oklch(95% 0.05 75); border: 1px solid oklch(78% 0.14 70 / 0.6); }
@@ -46,7 +46,7 @@ const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB'
   .km { font-size: 14.5px; color: var(--ink-2); }
   .knight .arr { font-size: 30px; font-weight: 300; color: var(--ink-3); transition: transform 0.5s var(--ease-out), color 0.3s; }
   .knight:hover .arr { transform: translateX(8px); color: var(--accent); }
-  .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
   .badges li { display: grid; justify-items: center; gap: 6px; padding: 18px 10px 14px; border: 1px solid var(--hair); border-radius: 14px; background: var(--bg); text-align: center; transition: transform 0.5s var(--ease-out), border-color 0.4s, background-color 0.4s; }
   .badges li:hover { transform: translateY(-4px); border-color: var(--hair-strong); background: var(--bg-2); }
   .bb :global(img) { width: 72px; height: 72px; filter: drop-shadow(0 8px 12px oklch(0% 0 0 / 0.22)); transition: transform 0.6s var(--ease-out); }
@@ -56,6 +56,7 @@ const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB'
   @media (max-width: 860px) {
     .knight { grid-template-columns: auto 1fr; padding: 18px; }
     .knight .arr { display: none; }
-    .badges, .lc.wide .badges { grid-template-columns: repeat(2, 1fr); }
+    .badges, .lc.wide .badges { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .badges li { padding: 14px 6px 12px; }
   }
 </style>
