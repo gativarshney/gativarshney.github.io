@@ -76,7 +76,7 @@ export const milestones: Entry[] = [
     status: { label: 'Hall of Fame', tone: 'accent' },
     tags: ['Next.js', 'TypeScript', 'static generation', 'CI', 'C'],
     summary:
-      'Where the journey starts. OpenPrinting maintains the printing stack behind every Linux desktop, and its website was being rebuilt from Jekyll into a statically exported Next.js site. I built the author system, migrated 200+ posts, shipped the site’s build-time search with no search server, rebuilt the homepage, and traced a production 404 to a config generated at deploy time. Over time the project lead began bringing me in for site work and technical review. In December 2026 I also fixed how page counts and copies are written into raster print jobs in libcupsfilters, the C library CUPS uses to print.',
+      'The printing stack behind every Linux desktop. I rebuilt its website, shipped search with no server, and now fix its print libraries. The project lead brings me in for site work and review.',
     evidence: [
       { value: '22', label: 'pull requests merged' },
       { value: '200+', label: 'posts migrated' },
@@ -100,7 +100,7 @@ export const milestones: Entry[] = [
     status: { label: 'Completed · merged upstream', tone: 'ok' },
     tags: ['engineered similarity pipeline', 'not a trained model', 'build-time', 'natural language'],
     summary:
-      'AI-Driven Printer Compatibility & Recommendation Portal. Explainable “what else will work” recommendations across 6,657 printers in the Foomatic database, computed entirely at build time for a static site, plus a deterministic natural-language assistant that reports data gaps instead of inventing capabilities.',
+      'Explainable “what else will work” recommendations across 6,657 printers, plus a natural-language assistant that never guesses. Computed at build time, all merged upstream.',
     evidence: [
       { value: '86.8% → 0%', label: 'scores saturating at 1.0' },
       { value: '6,657', label: 'printers indexed' },
@@ -126,7 +126,7 @@ export const milestones: Entry[] = [
     status: { label: 'International internship', tone: 'accent' },
     tags: ['Remote', 'International', 'Rapilogi', 'warehouse reception management'],
     summary:
-      'A first industry role, and an international one: Software Engineer Intern at Quin Que, a Japanese company based in Kobe, working remotely on Rapilogi, a warehouse reception management system. This is private company work, so only the public outline is shown here.',
+      'My first industry role: a remote internship with Quin Que, a Japanese company, on Rapilogi, a warehouse reception system. Private work, public outline only.',
     evidence: [],
     links: [
       { label: 'CEO’s recommendation', href: '/#recommendation' },
@@ -142,7 +142,7 @@ export const milestones: Entry[] = [
     status: { label: 'Current role', tone: 'accent' },
     tags: ['Bengaluru', 'On-site', 'drone and LiDAR data'],
     summary:
-      'Where I work now: Software Engineer Intern at Aereo, in Bengaluru. Aereo (formerly Aarav Unmanned Systems) turns drone, LiDAR and ground survey data into site intelligence for mining and infrastructure. This is private company work, so only the public outline is shown here.',
+      'Where I work now. Aereo turns drone, LiDAR and survey data into site intelligence. Private work, public outline only.',
     evidence: [],
     links: [{ label: 'aereo.io', href: 'https://aereo.io/', external: true }],
     visual: 'aereo',
@@ -161,7 +161,7 @@ export const projects: Entry[] = [
     status: { label: 'Live · refreshed through the day', tone: 'ok' },
     tags: ['TypeScript', 'Next.js 16', 'GitHub GraphQL', 'GitHub Actions', 'three.js', 'AGPL-3.0'],
     summary:
-      'Find an open source project that answers newcomers. Contributable indexes the repositories of every Google Summer of Code organisation from 2024 to 2026 and measures how each treats people outside its core team: how fast a person replies to a first pull request, and how often it gets merged. A scheduled job keeps the index fresh; every figure shows its sample and links to the pull requests behind it. No blended score, no AI, no cost to run.',
+      'Find an open source project that answers newcomers. It measures how fast 1,500+ GSoC repositories reply to a first pull request, with every figure linked to its source.',
     evidence: [
       { value: '1,575', label: 'repositories measured' },
       { value: '2.5K+', label: 'visitors since launch' },
@@ -185,7 +185,7 @@ export const projects: Entry[] = [
     status: { label: 'Alpha on PyPI', tone: 'accent' },
     tags: ['Python', 'tree-sitter', 'SQLite', 'MCP'],
     summary:
-      'A zero-config local code index for AI coding agents. Five read-only MCP tools answer “where is X defined, who uses Y” with locations rather than file dumps, and the incremental index is proven to equal a cold rebuild.',
+      'A zero-config local code index for AI coding agents. Five read-only tools answer “where is X defined, who uses Y” with locations, not file dumps.',
     evidence: [
       { value: '263', label: 'tests · 3 OS × 3 Python' },
       { value: '30.5 s', label: 'cold index of Django' },
@@ -215,7 +215,7 @@ export const workStudies: Entry[] = [
     status: { label: 'Merged upstream · live', tone: 'ok' },
     tags: ['TypeScript', 'Next.js static', 'build-time pipeline'],
     summary:
-      'Explainable “what else will work” recommendations across 6,657 printers in OpenPrinting’s Foomatic database, plus a deterministic natural-language assistant. Everything runs at build time; the browser loads a 6 KB shard, not a 24 MB dataset.',
+      'Explainable recommendations across 6,657 printers, plus a deterministic assistant. Built at build time: the browser loads 6 KB, not 24 MB.',
     evidence: [
       { value: '86.8% → 0%', label: 'scores saturating at 1.0' },
       { value: '0.078 → 0.851', label: 'evidence-to-score correlation' },
@@ -240,7 +240,7 @@ export const workStudies: Entry[] = [
     status: { label: 'Live in production', tone: 'ok' },
     tags: ['TypeScript', 'unified / remark', 'MiniSearch', 'static export'],
     summary:
-      'Site-wide search for a statically exported Next.js site with no backend. A build step parses every post into a JSON index; the browser loads it once and answers queries locally with weighted, fuzzy ranking. Opens with Cmd/Ctrl + K on openprinting.github.io today.',
+      'Site-wide search with no backend: a build step indexes every post and the browser answers queries locally. Live on openprinting.github.io.',
     evidence: [
       { value: '263', label: 'documents in the live index' },
       { value: '0', label: 'search servers' },
