@@ -19,9 +19,10 @@ import Logo from '@/components/Logo.astro';
 import gsocMark from '@/assets/logos/gsoc-mark.svg';
 import lfLogo from '@/assets/logos/linuxfoundation.png';
 import qqLogo from '@/assets/logos/quinque.png';
+import aereoLogo from '@/assets/logos/aereo.png';
 import opLogo from '@/assets/logos/openprinting.png';
 // organisation marks for the strip under the hero
-const marks = { gsoc: { src: gsocMark, alt: 'Google Summer of Code', tone: 'gsoc' }, lf: { src: lfLogo, alt: 'The Linux Foundation', tone: 'lf' }, qq: { src: qqLogo, alt: 'Quin Que', tone: 'qq' }, op: { src: opLogo, alt: 'OpenPrinting', tone: 'op' } } as const;
+const marks = { gsoc: { src: gsocMark, alt: 'Google Summer of Code', tone: 'gsoc' }, lf: { src: lfLogo, alt: 'The Linux Foundation', tone: 'lf' }, qq: { src: qqLogo, alt: 'Quin Que', tone: 'qq' }, aereo: { src: aereoLogo, alt: 'Aereo', tone: 'plain' }, op: { src: opLogo, alt: 'OpenPrinting', tone: 'op' } } as const;
 
 const cidx = projects.find((w) => w.slug === 'cidx')!;
 const contributable = projects.find((w) => w.slug === 'contributable')!;
@@ -35,7 +36,8 @@ const jsonLd = {
     name: site.name,
     url: site.url,
     email: `mailto:${site.email}`,
-    jobTitle: 'Software engineering student',
+    jobTitle: 'Software Engineer Intern',
+    worksFor: { '@type': 'Organization', name: 'Aereo', url: 'https://aereo.io/' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'JSS Academy of Technical Education, Noida' },
     homeLocation: { '@type': 'Place', name: 'Bengaluru, India' },
     sameAs: [site.links.github, site.links.linkedin, site.links.leetcode, site.links.medium],
@@ -54,7 +56,7 @@ const jsonLd = {
       <div class="hero-copy">
         <p class="eyebrow" data-hero-eyebrow data-anim><span class="dot"></span>Final-year CS&nbsp;student · GSoC&nbsp;2026 at The&nbsp;Linux&nbsp;Foundation</p>
         <h1 class="display" data-hero-title data-anim>Software that<br /><em>proves itself.</em></h1>
-        <p class="lede" data-hero-lede data-anim>I’m Gati Varshney, a final-year CS student and <b>Google Summer of Code 2026</b> contributor with <b>The Linux Foundation</b>.</p>
+        <p class="lede" data-hero-lede data-anim>I’m Gati Varshney, a final-year CS student and <b>Google Summer of Code 2026</b> contributor with <b>The Linux Foundation</b>. Currently a Software Engineer Intern at <b>Aereo</b>.</p>
         <div class="ctas" data-hero-cta>
           <a class="btn fill" href="#journey" data-magnetic="0.3" data-anim>The journey <span class="arr">↓</span></a>
           <span class="social" data-anim>
@@ -94,7 +96,7 @@ const jsonLd = {
         <p class="eyebrow" data-reveal>02 — Professional journey</p>
         <h2 class="display" data-split-words data-anim>From first commit<br /><em>to production.</em></h2>
       </div>
-      <p data-reveal="0.15">Open source first, then Google Summer of Code, then industry. Each stop with its evidence and the pages where you can check it.</p>
+      <p data-reveal="0.15">Open source first, then Google Summer of Code, then industry, now at Aereo. Each stop with its evidence and the pages where you can check it.</p>
     </div>
 
     <Timeline>

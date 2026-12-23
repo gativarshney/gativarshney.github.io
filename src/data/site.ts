@@ -42,7 +42,7 @@ export const nav = [
 
 export type Evidence = { value: string; label: string };
 export type Link = { label: string; href: string; external?: boolean; icon?: 'github' | 'linkedin' | 'medium' | 'pypi' };
-export type VisualKind = 'cidx' | 'printers' | 'openprinting' | 'gsoc' | 'quinque' | 'search' | 'contributable';
+export type VisualKind = 'cidx' | 'printers' | 'openprinting' | 'gsoc' | 'quinque' | 'aereo' | 'search' | 'contributable';
 export type Tone = 'ok' | 'warn' | 'accent' | 'plain';
 
 export type Entry = {
@@ -133,6 +133,19 @@ export const milestones: Entry[] = [
       { label: 'Certificate', href: '/about/#certificates' },
     ],
     visual: 'quinque',
+  },
+  {
+    slug: 'aereo',
+    title: 'Aereo',
+    kicker: 'Software Engineer Intern · Aereo · Bengaluru',
+    period: 'Nov 2026 – Present',
+    status: { label: 'Current role', tone: 'accent' },
+    tags: ['Bengaluru', 'On-site', 'drone and LiDAR data'],
+    summary:
+      'Where I work now: Software Engineer Intern at Aereo, in Bengaluru. Aereo (formerly Aarav Unmanned Systems) turns drone, LiDAR and ground survey data into site intelligence for mining and infrastructure. This is private company work, so only the public outline is shown here.',
+    evidence: [],
+    links: [{ label: 'aereo.io', href: 'https://aereo.io/', external: true }],
+    visual: 'aereo',
   },
 ];
 
@@ -428,6 +441,7 @@ export const recommendations: Recommendation[] = [
 /* ------------------------------------------------------------------ */
 export const record = [
   { k: 'Summer 2026', v: 'Google Summer of Code · The Linux Foundation', m: 'printer recommendations + NL assistant · merged upstream', logos: ['gsoc', 'lf'] },
+  { k: 'Nov 2026 – Present · Bengaluru', v: 'Software Engineer Intern · Aereo', m: 'drone and LiDAR data · current role', logos: ['aereo'] },
   { k: 'Sep 2026 · International · Remote', v: 'Software Engineer Intern · Quin Que', m: 'Rapilogi · warehouse reception management', logos: ['qq'] },
   { k: 'Nov 2025 – Present', v: 'Open Source Developer · OpenPrinting', m: '22 pull requests merged · Hall of Fame', logos: ['op'] },
 ];

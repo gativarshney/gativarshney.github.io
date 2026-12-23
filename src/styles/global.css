@@ -345,13 +345,20 @@ html.cursor-down.cursor-label .cursor-ball { transform: scale(1.6); }
   background: var(--ink); color: var(--bg); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
   box-shadow: 0 10px 30px -10px oklch(0% 0 0 / 0.4);
 }
-.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: clamp(48px, 7vh, 88px); border-top: 1px solid var(--hair); }
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: clamp(48px, 7vh, 88px); border-top: 1px solid var(--hair); }
 .strip li { padding: 22px 24px 22px 0; border-right: 1px solid var(--hair); display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 4px; align-items: start; align-content: start; }
 .strip .marks { grid-row: 1 / span 3; display: flex; align-items: center; padding-top: 2px; }
 .strip .marks > * + * { margin-left: -10px; }
 .strip .k, .strip .v, .strip .m { grid-column: 2; }
 .strip li:not(:first-child) { padding-left: 24px; }
 .strip li:last-child { border-right: 0; }
+/* four roles: two by two on mid-width screens */
+@media (min-width: 861px) and (max-width: 1239px) {
+  .strip { grid-template-columns: 1fr 1fr; }
+  .strip li:nth-child(2n) { border-right: 0; }
+  .strip li:nth-child(2n + 1) { padding-left: 0; }
+  .strip li:nth-child(-n + 2) { border-bottom: 1px solid var(--hair); }
+}
 .strip .k { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .strip .v { font-weight: 500; font-size: 15.5px; line-height: 1.35; margin-top: 4px; }
 .strip .m { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); line-height: 1.5; }

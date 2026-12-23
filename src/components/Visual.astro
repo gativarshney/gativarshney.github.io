@@ -7,6 +7,7 @@ import { site } from '@/data/site';
 import opLogo from '@/assets/logos/openprinting.png';
 import gsocLogo from '@/assets/logos/gsoc.svg';
 import qqLogo from '@/assets/logos/quinque.png';
+import aereoLogo from '@/assets/logos/aereo.png';
 import lfLogo from '@/assets/logos/linuxfoundation.png';
 import gsocCert from '@/assets/certs/gsoc-2026.jpg';
 import cidxSite from '@/assets/previews/cidx-site.jpg';
@@ -15,7 +16,7 @@ import gsocSnap from '@/assets/previews/gsoc-project.png';
 import searchSnap from '@/assets/previews/openprinting-search.jpg';
 import contribHome from '@/assets/previews/contributable-home.jpg';
 
-interface Props { kind: 'cidx' | 'printers' | 'openprinting' | 'gsoc' | 'quinque' | 'search' | 'contributable' }
+interface Props { kind: 'cidx' | 'printers' | 'openprinting' | 'gsoc' | 'quinque' | 'aereo' | 'search' | 'contributable' }
 const { kind } = Astro.props;
 ---
 {kind === 'openprinting' && (
@@ -50,6 +51,20 @@ const { kind } = Astro.props;
       <p class="qq-mark display">Warehouse reception<br /><em>management.</em></p>
       <p class="qq-sub mono">software engineer intern · worked remotely</p>
       <p class="foot">Company based in Kobe, Japan · private company work · public outline only.</p>
+    </div>
+  </>
+)}
+{kind === 'aereo' && (
+  <>
+    <div class="logo-row">
+      <Logo src={aereoLogo} alt="Aereo" tone="plain" size={60} scale={0.9} />
+      <div><p class="lname">Aereo</p><p class="lsub mono">software engineer intern · Bengaluru · current role</p></div>
+    </div>
+    <div class="panel qq" data-tilt="3">
+      <p class="eyebrow">Aereo</p>
+      <p class="qq-mark display">Site intelligence<br /><em>from the air.</em></p>
+      <p class="qq-sub mono">drone · LiDAR · ground survey data</p>
+      <p class="foot">Formerly Aarav Unmanned Systems · private company work · public outline only.</p>
     </div>
   </>
 )}
