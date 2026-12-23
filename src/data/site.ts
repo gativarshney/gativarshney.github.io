@@ -78,7 +78,7 @@ export const milestones: Entry[] = [
     summary:
       'The printing stack behind every Linux desktop. I rebuilt its website, shipped search with no server, and now fix its print libraries. The project lead brings me in for site work and review.',
     evidence: [
-      { value: '22', label: 'pull requests merged' },
+      { value: '23', label: 'pull requests merged' },
       { value: '200+', label: 'posts migrated' },
       { value: '0', label: 'search servers' },
     ],
@@ -264,11 +264,11 @@ export const workStudies: Entry[] = [
     status: { label: 'Merged upstream', tone: 'ok' },
     tags: ['C', 'CUPS filters', 'PWG and Apple Raster', 'Ghostscript'],
     summary:
-      'A printer rejected every job because a file header said it had 0 pages. I fixed that in the C library CUPS prints with, then found three more bugs in the filters beside it.',
+      'A printer rejected every job because a file header said it had 0 pages. I fixed that in the C library CUPS prints with, then found four more bugs in the filters beside it.',
     evidence: [
       { value: '0 → 2', label: 'page count in the header' },
-      { value: '4', label: 'pull requests merged' },
-      { value: '+63', label: 'lines of C, one bug per PR' },
+      { value: '5', label: 'pull requests merged' },
+      { value: '+79', label: 'lines of C, one bug per PR' },
     ],
     links: [
       { label: 'Case study', href: '/work/libcupsfilters-raster/' },
@@ -277,6 +277,7 @@ export const workStudies: Entry[] = [
       { label: 'PR #442', href: `${LCF}442`, external: true },
       { label: 'PR #443', href: `${LCF}443`, external: true },
       { label: 'PR #444', href: `${LCF}444`, external: true },
+      { label: 'PR #566', href: `${LCF}566`, external: true },
     ],
     visual: 'raster',
     href: '/work/libcupsfilters-raster/',
@@ -356,13 +357,14 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
   {
     area: 'libcupsfilters, in C',
     when: 'Dec 2026',
-    note: 'Correct page and copy counts in raster print jobs.',
+    note: 'Correct page counts, copies and error reporting in raster print jobs.',
     link: { l: 'Case study →', h: '/work/libcupsfilters-raster/' },
     prs: [
       { n: 439, title: 'ghostscript: Set page count in PWG/Apple Raster header with PPD', href: `${LCF}439`, state: 'merged', repo: 'libcupsfilters' },
       { n: 442, title: 'pdftoraster, pclmtoraster: Set page count in PWG/Apple Raster header', href: `${LCF}442`, state: 'merged', repo: 'libcupsfilters' },
       { n: 443, title: 'pclmtoraster: Initialize filter data before use', href: `${LCF}443`, state: 'merged', repo: 'libcupsfilters' },
       { n: 444, title: 'pdftoraster: Read pdftopdf comments from the temporary file', href: `${LCF}444`, state: 'merged', repo: 'libcupsfilters' },
+      { n: 566, title: 'pdftoraster: Return an error when pdftoppm fails', href: `${LCF}566`, state: 'merged', repo: 'libcupsfilters' },
     ],
   },
   {
@@ -470,5 +472,5 @@ export const record = [
   { k: 'Summer 2026', v: 'Google Summer of Code · The Linux Foundation', m: 'printer recommendations + NL assistant · merged upstream', logos: ['gsoc', 'lf'] },
   { k: 'Nov 2026 – Present · Bengaluru', v: 'Software Engineer Intern · Aereo', m: 'drone and LiDAR data · current role', logos: ['aereo'] },
   { k: 'Sep 2026 · International · Remote', v: 'Software Engineer Intern · Quin Que', m: 'Rapilogi · warehouse reception management', logos: ['qq'] },
-  { k: 'Nov 2025 – Present', v: 'Open Source Developer · OpenPrinting', m: '22 pull requests merged · Hall of Fame', logos: ['op'] },
+  { k: 'Nov 2025 – Present', v: 'Open Source Developer · OpenPrinting', m: '23 pull requests merged · Hall of Fame', logos: ['op'] },
 ];
