@@ -255,7 +255,7 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
   {
     area: 'Author system',
     when: 'Nov 2025',
-    note: 'A reusable AuthorCard component and its integration into every post.',
+    note: 'Reusable author cards on every post.',
     prs: [
       { n: 5, title: 'Introduce reusable AuthorCard component', href: `${STAGING}5`, state: 'merged', repo: 'staging' },
       { n: 8, title: 'Add reusable AuthorCard component and fix linting issues', href: `${STAGING}8`, state: 'merged', repo: 'staging' },
@@ -265,7 +265,7 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
   {
     area: 'Content migration',
     when: 'Dec 2025 – Mar 2026',
-    note: '200+ Jekyll posts moved into Next.js with frontmatter, media and legacy URLs preserved.',
+    note: '200+ Jekyll posts moved to Next.js, old links kept.',
     prs: [
       { n: 11, title: 'Migrate all posts from old Jekyll site into Next.js setup', href: `${STAGING}11`, state: 'merged', repo: 'staging' },
       { n: 20, title: 'Add automatic redirect support for previous slugs', href: `${STAGING}20`, state: 'merged', repo: 'staging' },
@@ -276,7 +276,7 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
     area: 'Site search',
     when: 'Mar 2026',
     shot: 'search',
-    note: 'A build-time AST index queried in-browser by MiniSearch. Live in production, no search server.',
+    note: 'Build-time index, no search server.',
     prs: [
       { n: 18, title: 'Implement build-time indexed client-side search system', href: `${STAGING}18`, state: 'merged', repo: 'staging' },
       { n: 22, title: 'Include generated search index for GitHub Pages deployment', href: `${STAGING}22`, state: 'merged', repo: 'staging' },
@@ -286,7 +286,7 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
     area: 'Homepage and theme',
     when: 'Mar 2026',
     shot: 'home',
-    note: 'The rebuilt homepage, author avatars on the front page, light-theme fixes, and the GSoD page.',
+    note: 'Rebuilt homepage and light-theme fixes.',
     prs: [
       { n: 13, title: 'Make homepage fully functional and align with current OpenPrinting site', href: `${STAGING}13`, state: 'merged', repo: 'staging' },
       { n: 51, title: 'Update author avatars in blog post author boxes', href: `${STAGING}51`, state: 'merged', repo: 'staging' },
@@ -298,13 +298,13 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
   {
     area: 'Trailing-slash root cause',
     when: 'Aug 2026',
-    note: 'Production 404s, including RSS links consumed by LWN, traced to a deploy-time action generating a config that overrode the repository’s. Fixed, with a CI check that blocks broken internal URLs.',
+    note: 'Production 404s traced to a deploy-time config.',
     prs: [{ n: 231, title: 'Support trailing-slash URLs (fixes #207)', href: `${OP}231`, state: 'merged', repo: 'production' }],
   },
   {
     area: 'Google Summer of Code 2026',
     when: 'Aug – Oct 2026',
-    note: 'The recommendation pipeline, the natural-language assistant, and their documentation. All four merged by the maintainer on 20 Oct 2026.',
+    note: 'Recommendations, assistant and docs. All merged.',
     gsoc: true,
     link: { l: 'Case study →', h: '/work/printer-recommendations/' },
     prs: [
@@ -317,7 +317,7 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
   {
     area: 'libcupsfilters, in C',
     when: 'Dec 2026',
-    note: 'The C library CUPS uses to turn documents into printer raster. Ghostscript, pdftoraster and pclmtoraster now write the true page count and copy count into PWG and Apple Raster headers, where some printers had been rejecting jobs or printing one copy. All four merged by the maintainer.',
+    note: 'Correct page and copy counts in raster print jobs.',
     prs: [
       { n: 439, title: 'ghostscript: Set page count in PWG/Apple Raster header with PPD', href: `${LCF}439`, state: 'merged', repo: 'libcupsfilters' },
       { n: 442, title: 'pdftoraster, pclmtoraster: Set page count in PWG/Apple Raster header', href: `${LCF}442`, state: 'merged', repo: 'libcupsfilters' },
@@ -328,7 +328,7 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
   {
     area: 'Reviews for other contributors',
     when: 'Dec 2026',
-    note: 'Built and tested other contributors’ pull requests to the sponsors pages before merge. Both were merged by the maintainer the day of my review.',
+    note: 'Built and tested before merge. Both merged the same day.',
     prs: [
       { n: 260, title: 'Sponsors: data-driven tiers and sponsors', href: `${OP}260`, state: 'reviewed', repo: 'production' },
       { n: 266, title: 'Sponsors: keep payment amounts out of the published pages', href: `${OP}266`, state: 'reviewed', repo: 'production' },
