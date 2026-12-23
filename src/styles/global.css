@@ -397,6 +397,27 @@ html.hero-away .orb, html.hero-away .halo, html.hero-away .ring, html.hero-away 
   .u::after { bottom: 6px; }
 }
 
+
+/* ------------------------------------------------------------------
+   Page heads: a soft accent glow. Stats band: big figures that count up.
+   ------------------------------------------------------------------ */
+.wrap.head { position: relative; isolation: isolate; }
+.wrap.head::before { content: ''; position: absolute; z-index: -1; left: -12%; top: 6%; width: 70%; height: 80%; background: radial-gradient(closest-side, var(--accent-glow), transparent 70%); opacity: 0.5; filter: blur(40px); pointer-events: none; }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin-top: clamp(40px, 5vw, 72px); }
+.nums li { padding: 30px 24px 28px 0; display: grid; gap: 10px; align-content: start; border-right: 1px solid var(--hair); }
+.nums li:not(:first-child) { padding-left: 24px; }
+.nums li:last-child { border-right: 0; }
+.nums .stat { font-size: clamp(44px, 5.6vw, 88px); }
+.nums li:first-child .stat { color: var(--accent); }
+.nums .lab { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 860px) {
+  .nums { grid-template-columns: 1fr 1fr; }
+  .nums li { padding: 22px 16px 20px 0; }
+  .nums li:nth-child(2n) { border-right: 0; padding-left: 16px; }
+  .nums li:nth-child(2n + 1) { padding-left: 0; }
+  .nums li:nth-child(-n + 2) { border-bottom: 1px solid var(--hair); }
+  .nums .lab { font-size: 12.5px; }
+}
 /* Text links that carry a brand logo: logo, then label; the underline runs under the label only */
 a.u.ico { display: inline-flex; align-items: center; gap: 7px; }
 a.u.ico::after { left: 22px; }
