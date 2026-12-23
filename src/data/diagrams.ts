@@ -128,4 +128,26 @@ export const diagrams: Record<string, Diagram> = {
       { from: 'rank', to: 'modal', label: 'results' },
     ],
   },
+  // after the descriptions of libcupsfilters PRs #439, #442, #443 and #444
+  'libcupsfilters-raster': {
+    alt: 'How a print job reaches the printer: pdftopdf applies page ranges, number-up and copies and leaves comments about them; a raster filter (gstoraster, pdftoraster or pclmtoraster) counts the pages and writes the raster file, whose header carries the page count and the number of copies; the printer reads that header first.',
+    rows: [
+      { source: { id: 'job', label: 'Print job', sub: 'a PDF or PostScript document, plus options', subN: 'PDF or PostScript' } },
+      { full: { id: 'p2p', n: '06', label: 'pdftopdf', sub: 'page ranges · number-up · copies · leaves %%PDFTOPDF comments for the next filter', subN: 'ranges · copies · comments' } },
+      {
+        left: { id: 'gs', n: '03', label: 'gstoraster', sub: 'Ghostscript · counts the input pages', subN: 'Ghostscript' },
+        right: { id: 'raster', n: '04', label: 'pdftoraster · pclmtoraster', sub: 'count the pages before the first header', subN: 'pdftoraster · pclm' },
+      },
+      { full: { id: 'head', n: '02', label: 'Raster file header', sub: 'total page count · number of copies · written before any page', subN: 'page count · copies' } },
+      { full: { id: 'printer', label: 'Printer', sub: 'reads the header first · rejects a file that says 0 pages', subN: 'rejects “0 pages”', accent: true } },
+    ],
+    edges: [
+      { from: 'job', to: 'p2p' },
+      { from: 'p2p', to: 'gs' },
+      { from: 'p2p', to: 'raster' },
+      { from: 'gs', to: 'head', label: 'real page count', labelN: 'page count' },
+      { from: 'raster', to: 'head', label: 'real page count · copies', labelN: 'count · copies' },
+      { from: 'head', to: 'printer', label: 'Apple Raster or PWG Raster', labelN: 'raster file' },
+    ],
+  },
 };

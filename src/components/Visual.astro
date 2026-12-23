@@ -16,7 +16,7 @@ import gsocSnap from '@/assets/previews/gsoc-project.png';
 import searchSnap from '@/assets/previews/openprinting-search.jpg';
 import contribHome from '@/assets/previews/contributable-home.jpg';
 
-interface Props { kind: 'cidx' | 'printers' | 'openprinting' | 'gsoc' | 'quinque' | 'aereo' | 'search' | 'contributable' }
+interface Props { kind: 'cidx' | 'printers' | 'openprinting' | 'gsoc' | 'quinque' | 'aereo' | 'search' | 'raster' | 'contributable' }
 const { kind } = Astro.props;
 ---
 {kind === 'openprinting' && (
@@ -68,6 +68,24 @@ const { kind } = Astro.props;
     </div>
   </>
 )}
+{kind === 'raster' && (
+  <>
+    <div class="logo-row">
+      <Logo src={opLogo} alt="OpenPrinting" tone="op" size={60} />
+      <div><p class="lname">OpenPrinting · libcupsfilters</p><p class="lsub mono">the C library CUPS prints with</p></div>
+    </div>
+    <div class="panel hdr" data-tilt="3">
+      <p class="eyebrow">Raster file header · before → after</p>
+      <dl class="hdr-rows mono">
+        <div><dt>TotalPageCount</dt><dd><s>0</s><b>2</b></dd></div>
+        <div><dt>page-ranges 2-4 of 5</dt><dd><s>5</s><b>3</b></dd></div>
+        <div><dt>NumCopies</dt><dd><s>1</s><b>3</b></dd></div>
+        <div><dt>empty input</dt><dd><s>crash</s><b>exit 0</b></dd></div>
+      </dl>
+      <p class="foot">Values read from the output files, as measured in the pull requests.</p>
+    </div>
+  </>
+)}
 {kind === 'cidx' && (
   <>
     <Preview url={site.links.cidxSite} title="The cidx website, live" live gate image={cidxSite} alt="The cidx website: a local code index for AI coding agents" ratio="16 / 10" />
@@ -104,6 +122,13 @@ const { kind } = Astro.props;
   @media (max-width: 600px) { .pypi { flex-direction: column; align-items: flex-start; } .pypi-meta { text-align: left; } }
   :global(:root[data-theme='dark']) .gsoc { background: oklch(97% 0.01 75); }
   .lname { font-weight: 500; font-size: 15px; }
+  .hdr { display: grid; gap: 18px; }
+  .hdr-rows { display: grid; margin: 0; }
+  .hdr-rows div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; border-top: 1px solid var(--hair); font-size: 13.5px; }
+  .hdr-rows dt { color: var(--ink-2); }
+  .hdr-rows dd { margin: 0; display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+  .hdr-rows s { color: var(--ink-3); text-decoration-color: var(--warn); }
+  .hdr-rows b { font-weight: 500; color: var(--ok); font-size: 16px; }
   .lsub { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin-top: 2px; }
   .qq { min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; }
   .qq-mark { font-size: clamp(34px, 3.4vw, 48px); font-weight: 300; letter-spacing: -0.02em; line-height: 1.02; margin: 18px 0 12px; }

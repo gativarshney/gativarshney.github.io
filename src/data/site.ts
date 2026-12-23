@@ -42,7 +42,7 @@ export const nav = [
 
 export type Evidence = { value: string; label: string };
 export type Link = { label: string; href: string; external?: boolean; icon?: 'github' | 'linkedin' | 'medium' | 'pypi' };
-export type VisualKind = 'cidx' | 'printers' | 'openprinting' | 'gsoc' | 'quinque' | 'aereo' | 'search' | 'contributable';
+export type VisualKind = 'cidx' | 'printers' | 'openprinting' | 'gsoc' | 'quinque' | 'aereo' | 'search' | 'raster' | 'contributable';
 export type Tone = 'ok' | 'warn' | 'accent' | 'plain';
 
 export type Entry = {
@@ -86,6 +86,7 @@ export const milestones: Entry[] = [
       { label: 'Open source', href: '/open-source/' },
       { label: 'Search case study', href: '/work/openprinting-search/' },
       { label: 'My commits in production', href: site.links.commits, external: true },
+      { label: 'libcupsfilters case study', href: '/work/libcupsfilters-raster/' },
       { label: 'libcupsfilters PRs', href: site.links.libcupsfiltersPrs, external: true, icon: 'github' },
       { label: 'Hall of Fame', href: site.links.hallOfFame, external: true },
     ],
@@ -255,6 +256,31 @@ export const workStudies: Entry[] = [
     visual: 'search',
     href: '/work/openprinting-search/',
   },
+  {
+    slug: 'libcupsfilters-raster',
+    title: 'Raster headers in libcupsfilters',
+    kicker: 'OpenPrinting · libcupsfilters · C',
+    period: 'Dec 2026',
+    status: { label: 'Merged upstream', tone: 'ok' },
+    tags: ['C', 'CUPS filters', 'PWG and Apple Raster', 'Ghostscript'],
+    summary:
+      'A printer rejected every job because a file header said it had 0 pages. I fixed that in the C library CUPS prints with, then found three more bugs in the filters beside it.',
+    evidence: [
+      { value: '0 → 2', label: 'page count in the header' },
+      { value: '4', label: 'pull requests merged' },
+      { value: '+63', label: 'lines of C, one bug per PR' },
+    ],
+    links: [
+      { label: 'Case study', href: '/work/libcupsfilters-raster/' },
+      { label: 'Issue #435', href: 'https://github.com/OpenPrinting/libcupsfilters/issues/435', external: true },
+      { label: 'PR #439', href: `${LCF}439`, external: true },
+      { label: 'PR #442', href: `${LCF}442`, external: true },
+      { label: 'PR #443', href: `${LCF}443`, external: true },
+      { label: 'PR #444', href: `${LCF}444`, external: true },
+    ],
+    visual: 'raster',
+    href: '/work/libcupsfilters-raster/',
+  },
 ];
 
 /* every case study, for the palette and the page-transition labels */
@@ -331,6 +357,7 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
     area: 'libcupsfilters, in C',
     when: 'Dec 2026',
     note: 'Correct page and copy counts in raster print jobs.',
+    link: { l: 'Case study →', h: '/work/libcupsfilters-raster/' },
     prs: [
       { n: 439, title: 'ghostscript: Set page count in PWG/Apple Raster header with PPD', href: `${LCF}439`, state: 'merged', repo: 'libcupsfilters' },
       { n: 442, title: 'pdftoraster, pclmtoraster: Set page count in PWG/Apple Raster header', href: `${LCF}442`, state: 'merged', repo: 'libcupsfilters' },
