@@ -165,7 +165,7 @@ export const projects: Entry[] = [
     summary:
       'Find an open source project that answers newcomers. It measures how fast 1,500+ GSoC repositories reply to a first pull request, with every figure linked to its source.',
     evidence: [
-      { value: '1,575', label: 'repositories measured' },
+      { value: '1,600+', label: 'repositories measured' },
       { value: '5K+', label: 'visitors since launch' },
       { value: '90K+', label: 'impressions on the launch post' },
     ],
