@@ -63,6 +63,7 @@ const OP = 'https://github.com/OpenPrinting/openprinting.github.io/pull/';
 const STAGING = 'https://github.com/rudra-iitm/openprinting.github.io/pull/';
 const OPC = 'https://github.com/OpenPrinting/openprinting.github.io/commit/';
 const LCF = 'https://github.com/OpenPrinting/libcupsfilters/pull/';
+const PDFRIP = 'https://github.com/OpenPrinting/libpdfrip/pull/';
 
 /* ------------------------------------------------------------------ */
 /* Professional journey: the three milestones, in order                */
@@ -290,7 +291,7 @@ export const studies: Entry[] = [...projects, ...workStudies];
 /* ------------------------------------------------------------------ */
 /* OpenPrinting pull requests, grouped by what they built              */
 /* ------------------------------------------------------------------ */
-export type PR = { n: number; title: string; href: string; state: 'merged' | 'open' | 'reviewed'; repo: 'production' | 'staging' | 'libcupsfilters' };
+export type PR = { n: number; title: string; href: string; state: 'merged' | 'open' | 'reviewed'; repo: 'production' | 'staging' | 'libcupsfilters' | 'libpdfrip' };
 export const prGroups: { area: string; when: string; note: string; prs: PR[]; gsoc?: boolean; link?: { l: string; h: string }; shot?: 'search' | 'home' }[] = [
   {
     area: 'Author system',
@@ -365,6 +366,16 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
       { n: 443, title: 'pclmtoraster: Initialize filter data before use', href: `${LCF}443`, state: 'merged', repo: 'libcupsfilters' },
       { n: 444, title: 'pdftoraster: Read pdftopdf comments from the temporary file', href: `${LCF}444`, state: 'merged', repo: 'libcupsfilters' },
       { n: 566, title: 'pdftoraster: Return an error when pdftoppm fails', href: `${LCF}566`, state: 'merged', repo: 'libcupsfilters' },
+    ],
+  },
+  {
+    area: 'libpdfrip, PDF rendering',
+    when: 'Dec 2026',
+    note: 'Page resources, transparency and line styles in the PDF renderer. In review.',
+    prs: [
+      { n: 6, title: 'Follow indirect and inherited page Resources', href: `${PDFRIP}6`, state: 'open', repo: 'libpdfrip' },
+      { n: 9, title: 'Apply ExtGState ca, CA and LW values', href: `${PDFRIP}9`, state: 'open', repo: 'libpdfrip' },
+      { n: 10, title: 'Add the d, J, j and M operators', href: `${PDFRIP}10`, state: 'open', repo: 'libpdfrip' },
     ],
   },
   {

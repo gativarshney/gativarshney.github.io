@@ -39,7 +39,7 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
   <section class="wrap">
     <ul class="nums" data-reveal-group="0.08">
       <li><span class="stat" data-count="25" data-suffix="+">25+</span><span class="lab mono">pull requests merged</span></li>
-      <li><span class="stat" data-count="2">2</span><span class="lab mono">codebases: website and print stack</span></li>
+      <li><span class="stat" data-count="3">3</span><span class="lab mono">codebases: website, filters, PDF renderer</span></li>
       <li><span class="stat" data-count="3">3</span><span class="lab mono">reviews, all merged</span></li>
       <li><span class="stat" data-count="200" data-suffix="+">200+</span><span class="lab mono">posts migrated</span></li>
     </ul>
@@ -77,7 +77,7 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
                   <span class:list={['pill', 'mono', p.state]}>{p.state}</span>
                   <span class="mono num">#{p.n}</span>
                   <span class="pt">{p.title}</span>
-                  <span class="mono repo">{p.repo === 'production' ? 'OpenPrinting/openprinting.github.io' : p.repo === 'libcupsfilters' ? 'OpenPrinting/libcupsfilters' : 'staging → production'}</span>
+                  <span class="mono repo">{p.repo === 'production' ? 'OpenPrinting/openprinting.github.io' : p.repo === 'libcupsfilters' ? 'OpenPrinting/libcupsfilters' : p.repo === 'libpdfrip' ? 'OpenPrinting/libpdfrip' : 'staging → production'}</span>
                 </a>
               </li>
             ))}
