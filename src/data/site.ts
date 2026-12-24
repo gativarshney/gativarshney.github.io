@@ -369,9 +369,10 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
   },
   {
     area: 'Reviews for other contributors',
-    when: 'Dec 2026',
-    note: 'Built and tested before merge. Both merged the same day.',
+    when: 'Nov – Dec 2026',
+    note: 'Reviewed before merge, on the website and in libcupsfilters. All three merged.',
     prs: [
+      { n: 331, title: 'pdftopdf: keep the page size of pages flattened for annotations', href: `${LCF}331`, state: 'reviewed', repo: 'libcupsfilters' },
       { n: 260, title: 'Sponsors: data-driven tiers and sponsors', href: `${OP}260`, state: 'reviewed', repo: 'production' },
       { n: 266, title: 'Sponsors: keep payment amounts out of the published pages', href: `${OP}266`, state: 'reviewed', repo: 'production' },
     ],
