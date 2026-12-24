@@ -371,11 +371,12 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
   {
     area: 'libpdfrip, PDF rendering',
     when: 'Dec 2026',
-    note: 'Page resources, transparency and line styles in the PDF renderer. In review.',
+    note: 'Page resources, transparency and line styles in the PDF renderer, plus a generator for sample PDFs.',
     prs: [
-      { n: 6, title: 'Follow indirect and inherited page Resources', href: `${PDFRIP}6`, state: 'open', repo: 'libpdfrip' },
-      { n: 9, title: 'Apply ExtGState ca, CA and LW values', href: `${PDFRIP}9`, state: 'open', repo: 'libpdfrip' },
-      { n: 10, title: 'Add the d, J, j and M operators', href: `${PDFRIP}10`, state: 'open', repo: 'libpdfrip' },
+      { n: 6, title: 'Follow indirect and inherited page Resources', href: `${PDFRIP}6`, state: 'merged', repo: 'libpdfrip' },
+      { n: 9, title: 'Apply ExtGState ca, CA and LW values', href: `${PDFRIP}9`, state: 'merged', repo: 'libpdfrip' },
+      { n: 10, title: 'Add the d, J, j and M operators', href: `${PDFRIP}10`, state: 'merged', repo: 'libpdfrip' },
+      { n: 11, title: 'Add a generator for sample PDFs with a plain text source', href: `${PDFRIP}11`, state: 'merged', repo: 'libpdfrip' },
     ],
   },
   {
