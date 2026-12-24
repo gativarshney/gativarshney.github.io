@@ -423,17 +423,6 @@ export const journey = [
 /* ------------------------------------------------------------------ */
 export const articles = [
   {
-    title: 'I Measured How Open-Source Projects Treat Newcomers. Here’s What I Found.',
-    href: 'https://medium.com/@gativarshney/i-measured-how-open-source-projects-treat-newcomers-heres-what-i-found-2003428f1434',
-    date: '2026-12-24',
-    dateLabel: '24 Dec 2026',
-    source: 'Medium',
-    cover: 'newcomers',
-    alt: 'Cover of the article on how open source projects treat newcomers, as published on Medium',
-    description:
-      'What Contributable’s data says: 87,554 outside pull requests across 1,606 GSoC repositories. The typical wait for a human reply is 50 hours, and one project in four takes more than a week.',
-  },
-  {
     title: 'GSoC 2026 Final Report: AI-Driven Printer Compatibility & Recommendation Portal',
     href: site.links.gsocReport,
     date: '2026-08-22',
@@ -443,6 +432,17 @@ export const articles = [
     alt: 'The GSoC 2026 final report as published on Medium',
     description:
       'How the recommendation pipeline over OpenPrinting’s Foomatic database was built at build time for a static site, why the first scoring model was wrong (86.8% of scores saturating at 1.0) and what replaced it, and the deterministic assistant that answers “unknown” instead of guessing.',
+  },
+  {
+    title: 'I Measured How Open-Source Projects Treat Newcomers. Here’s What I Found.',
+    href: 'https://medium.com/@gativarshney/i-measured-how-open-source-projects-treat-newcomers-heres-what-i-found-2003428f1434',
+    date: '2026-12-24',
+    dateLabel: '24 Dec 2026',
+    source: 'Medium',
+    cover: 'newcomers',
+    alt: 'Cover of the article on how open source projects treat newcomers, as published on Medium',
+    description:
+      'What Contributable’s data says: 87,554 outside pull requests across 1,606 GSoC repositories. The typical wait for a human reply is 50 hours, and one project in four takes more than a week.',
   },
 ] as const;
 export const featuredArticle = articles[0];

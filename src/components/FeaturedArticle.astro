@@ -12,7 +12,7 @@ const snap = { gsoc, newcomers }[a.cover];
 ---
 <article class="feat" data-reveal>
   <div class="fcopy">
-    <p class="eyebrow"><span class="dot"></span>{index === 0 ? 'Latest · ' : ''}{a.source} · <time datetime={a.date}>{a.dateLabel}</time></p>
+    <p class="eyebrow"><span class="dot"></span>{index === 0 ? 'Featured · ' : ''}{a.source} · <time datetime={a.date}>{a.dateLabel}</time></p>
     <H class="display ftitle"><a href={a.href} target="_blank" rel="noopener" data-cursor="Read">{a.title}</a></H>
     <p class="fdesc">{a.description}</p>
     <p><a class="btn" href={a.href} target="_blank" rel="noopener" data-magnetic="0.25"><BrandIcon name="medium" />Read on Medium <span class="arr">↗</span></a></p>
