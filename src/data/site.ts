@@ -80,7 +80,7 @@ export const milestones: Entry[] = [
       'The printing stack behind every Linux desktop. I rebuilt its website, shipped search with no server, and now fix its print libraries. The project lead brings me in for site work and review.',
     evidence: [
       { value: '25+', label: 'pull requests merged' },
-      { value: '200+', label: 'posts migrated' },
+      { value: '3', label: 'codebases' },
       { value: '0', label: 'search servers' },
     ],
     links: [
