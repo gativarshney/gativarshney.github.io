@@ -167,7 +167,7 @@ export const projects: Entry[] = [
     evidence: [
       { value: '1,575', label: 'repositories measured' },
       { value: '2.5K+', label: 'visitors since launch' },
-      { value: '87K+', label: 'impressions on the launch post' },
+      { value: '90K+', label: 'impressions on the launch post' },
     ],
     links: [
       { label: 'Case study', href: '/projects/contributable/' },
