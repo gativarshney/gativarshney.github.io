@@ -5,7 +5,7 @@ import HallOfFame from '@/components/HallOfFame.astro';
 import Preview from '@/components/Preview.astro';
 import Certificate from '@/components/Certificate.astro';
 import Logo from '@/components/Logo.astro';
-import { site, prGroups } from '@/data/site';
+import { site, prOrgs, repoNames } from '@/data/site';
 import opLogo from '@/assets/logos/openprinting.png';
 import lfLogo from '@/assets/logos/linuxfoundation.png';
 import gsocLogo from '@/assets/logos/gsoc.svg';
@@ -40,16 +40,21 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
     <div class="shead">
       <div>
         <p class="eyebrow" data-reveal>01 — Pull requests</p>
-        <h2 class="display" data-split-words data-anim>Reviewed, merged,<br /><em>all of it.</em></h2>
+        <h2 class="display" data-split-words data-anim>Every one,<br /><em>with its status.</em></h2>
       </div>
-      <p data-reveal="0.15">30+ merged through maintainer review, on the website, in libcupsfilters and in libpdfrip.</p>
+      <p data-reveal="0.15">30+ merged at OpenPrinting through maintainer review. Each one links to GitHub.</p>
     </div>
+    <ul class="orgnav mono" data-reveal>
+      {prOrgs.map((o) => <li><a href={`#${o.id}`}>{o.name}<span>{o.status}</span></a></li>)}
+    </ul>
+    {prOrgs.map((o) => (<>
+    <h3 class="orgname display" id={o.id}>{o.name}</h3>
     <div class="prgroups">
-      {prGroups.map((g, i) => (
+      {o.groups.map((g, i) => (
         <div class="prg" data-reveal>
           <div class="prg-head">
             <p class="mono when"><span class="idx">{String(i + 1).padStart(2, '0')}</span>{g.when}<span class="cnt">{g.prs.length} {g.prs.length === 1 ? 'PR' : 'PRs'}</span></p>
-            <h3>{g.area}</h3>
+            <h4>{g.area}</h4>
             {g.gsoc && (
               <p class="orgs">
                 <img src={gsocLogo.src} alt="Google Summer of Code" class="gsoc" width="180" height="23" />
@@ -67,7 +72,7 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
                   <span class:list={['pill', 'mono', p.state]}>{p.state}</span>
                   <span class="mono num">#{p.n}</span>
                   <span class="pt">{p.title}</span>
-                  <span class="mono repo">{p.repo === 'production' ? 'OpenPrinting/openprinting.github.io' : p.repo === 'libcupsfilters' ? 'OpenPrinting/libcupsfilters' : p.repo === 'libpdfrip' ? 'OpenPrinting/libpdfrip' : 'staging → production'}</span>
+                  <span class="mono repo">{repoNames[p.repo]}</span>
                 </a>
               </li>
             ))}
@@ -75,7 +80,10 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
         </div>
       ))}
     </div>
-    <p class="more"><a class="btn" href={site.links.commits} target="_blank" rel="noopener" data-magnetic="0.3">All website PRs, in production history <span class="arr">↗</span></a><a class="btn" href={site.links.libcupsfiltersPrs} target="_blank" rel="noopener" data-magnetic="0.3">All libcupsfilters PRs <span class="arr">↗</span></a><a class="btn" href="https://github.com/OpenPrinting/libpdfrip/pulls?q=is%3Apr+author%3Agativarshney" target="_blank" rel="noopener" data-magnetic="0.3">All libpdfrip PRs <span class="arr">↗</span></a></p>
+    {o.name === 'OpenPrinting' && (
+      <p class="more"><a class="btn" href={site.links.commits} target="_blank" rel="noopener" data-magnetic="0.3">All website PRs, in production history <span class="arr">↗</span></a><a class="btn" href={site.links.libcupsfiltersPrs} target="_blank" rel="noopener" data-magnetic="0.3">All libcupsfilters PRs <span class="arr">↗</span></a><a class="btn" href="https://github.com/OpenPrinting/libpdfrip/pulls?q=is%3Apr+author%3Agativarshney" target="_blank" rel="noopener" data-magnetic="0.3">All libpdfrip PRs <span class="arr">↗</span></a></p>
+    )}
+    </>))}
   </section>
 
   <!-- CERTIFICATES ---------------------------------------------------- -->
@@ -121,9 +129,14 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
   .links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14.5px; color: var(--ink-2); }
   .cap { margin-top: 10px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 
+  .orgnav { display: flex; flex-wrap: wrap; gap: 10px; }
+  .orgnav a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px; border: 1px solid var(--hair); border-radius: 999px; font-size: 13px; transition: border-color 0.4s, background-color 0.4s; }
+  .orgnav a:hover { border-color: var(--hair-strong); background: var(--bg-2); }
+  .orgnav span { color: var(--ink-2); font-size: 12px; }
+  .orgname { font-size: clamp(30px, 3.4vw, 46px); margin: 56px 0 20px; scroll-margin-top: 110px; }
   .prgroups { display: grid; gap: 0; border-top: 1px solid var(--hair); }
   .prg { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; padding: 32px 0; border-bottom: 1px solid var(--hair); }
-  .prg h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .prg h4 { font-size: 24px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 8px; }
   .prg .muted { font-size: 15px; max-width: 420px; }
   .prg > * { min-width: 0; } /* a screenshot in a group must not widen the column on phones */
   .gshot { margin-top: 20px; max-width: 440px; }

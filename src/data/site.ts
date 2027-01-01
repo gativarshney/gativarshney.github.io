@@ -289,10 +289,19 @@ export const workStudies: Entry[] = [
 export const studies: Entry[] = [...projects, ...workStudies];
 
 /* ------------------------------------------------------------------ */
-/* OpenPrinting pull requests, grouped by what they built              */
+/* Pull requests, by organisation, then by what they built. To add a   */
+/* new organisation: add its repo to PR['repo'] and repoNames, then a   */
+/* group with `org`. Groups without `org` belong to OpenPrinting.       */
 /* ------------------------------------------------------------------ */
-export type PR = { n: number; title: string; href: string; state: 'merged' | 'open' | 'reviewed'; repo: 'production' | 'staging' | 'libcupsfilters' | 'libpdfrip' };
-export const prGroups: { area: string; when: string; note: string; prs: PR[]; gsoc?: boolean; link?: { l: string; h: string }; shot?: 'search' | 'home' }[] = [
+export type PR = { n: number; title: string; href: string; state: 'merged' | 'open' | 'reviewed'; repo: 'production' | 'staging' | 'libcupsfilters' | 'libpdfrip' | 'adk-python' };
+export const repoNames: Record<PR['repo'], string> = {
+  production: 'OpenPrinting/openprinting.github.io',
+  staging: 'staging → production',
+  libcupsfilters: 'OpenPrinting/libcupsfilters',
+  libpdfrip: 'OpenPrinting/libpdfrip',
+  'adk-python': 'google/adk-python',
+};
+export const prGroups: { org?: string; area: string; when: string; note: string; prs: PR[]; gsoc?: boolean; link?: { l: string; h: string }; shot?: 'search' | 'home' }[] = [
   {
     area: 'Author system',
     when: 'Nov 2025',
@@ -392,7 +401,23 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
       { n: 266, title: 'Sponsors: keep payment amounts out of the published pages', href: `${OP}266`, state: 'reviewed', repo: 'production' },
     ],
   },
+  {
+    org: 'Google',
+    area: 'Agent Development Kit, in Python',
+    when: 'Jan 2027',
+    note: 'A mistyped config path could turn a failing agent eval into a passing one. This makes it an error.',
+    prs: [
+      { n: 9166, title: 'fix(eval): reject a missing --config_file_path', href: 'https://github.com/google/adk-python/pull/9166', state: 'open', repo: 'adk-python' },
+    ],
+  },
 ];
+
+/* the same groups, one entry per organisation, in order of appearance */
+export const prOrgs = [...new Set(prGroups.map((g) => g.org ?? 'OpenPrinting'))].map((name) => {
+  const groups = prGroups.filter((g) => (g.org ?? 'OpenPrinting') === name);
+  const open = groups.flatMap((g) => g.prs).filter((p) => p.state === 'open').length;
+  return { name, id: `prs-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, groups, status: name === 'OpenPrinting' ? '30+ merged' : open ? `${open} in review` : 'merged' };
+});
 
 export const journey = [
   {
