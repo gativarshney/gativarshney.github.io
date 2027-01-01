@@ -79,7 +79,7 @@ export const milestones: Entry[] = [
     summary:
       'The printing stack behind every Linux desktop. I rebuilt its website, shipped search with no server, and now fix its print libraries. The project lead brings me in for site work and review.',
     evidence: [
-      { value: '25+', label: 'pull requests merged' },
+      { value: '30+', label: 'pull requests merged' },
       { value: '3', label: 'codebases' },
       { value: '0', label: 'search servers' },
     ],
@@ -371,12 +371,15 @@ export const prGroups: { area: string; when: string; note: string; prs: PR[]; gs
   {
     area: 'libpdfrip, PDF rendering',
     when: 'Dec 2026',
-    note: 'Page resources, transparency and line styles in the PDF renderer, plus a generator for sample PDFs.',
+    note: 'Page resources, colours, transparency and line styles in the PDF renderer, plus a CI check that compares its pages with Poppler.',
     prs: [
       { n: 6, title: 'Follow indirect and inherited page Resources', href: `${PDFRIP}6`, state: 'merged', repo: 'libpdfrip' },
       { n: 9, title: 'Apply ExtGState ca, CA and LW values', href: `${PDFRIP}9`, state: 'merged', repo: 'libpdfrip' },
       { n: 10, title: 'Add the d, J, j and M operators', href: `${PDFRIP}10`, state: 'merged', repo: 'libpdfrip' },
       { n: 11, title: 'Add a generator for sample PDFs with a plain text source', href: `${PDFRIP}11`, state: 'merged', repo: 'libpdfrip' },
+      { n: 14, title: 'Add the sc, SC, scn and SCN color operators', href: `${PDFRIP}14`, state: 'merged', repo: 'libpdfrip' },
+      { n: 19, title: 'Add an output quality check against Poppler, with CI', href: `${PDFRIP}19`, state: 'merged', repo: 'libpdfrip' },
+      { n: 21, title: 'Update the list of known failures after #14', href: `${PDFRIP}21`, state: 'merged', repo: 'libpdfrip' },
     ],
   },
   {
@@ -501,5 +504,5 @@ export const record = [
   { k: 'Summer 2026', v: 'Google Summer of Code · The Linux Foundation', m: 'printer recommendations + NL assistant · merged upstream', logos: ['gsoc', 'lf'] },
   { k: 'Nov 2026 – Present · Bengaluru', v: 'Software Engineer Intern · Aereo', m: 'drone and LiDAR data · current role', logos: ['aereo'] },
   { k: 'Sep 2026 · International · Remote', v: 'Software Engineer Intern · Quin Que', m: 'Rapilogi · warehouse reception management', logos: ['qq'] },
-  { k: 'Nov 2025 – Present', v: 'Open Source Developer · OpenPrinting', m: '25+ pull requests merged · Hall of Fame', logos: ['op'] },
+  { k: 'Nov 2025 – Present', v: 'Open Source Developer · OpenPrinting', m: '30+ pull requests merged · Hall of Fame', logos: ['op'] },
 ];
