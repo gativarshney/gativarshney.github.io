@@ -22,9 +22,6 @@ function initLenis() {
   gsap.ticker.lagSmoothing(0);
 }
 
-/* ------------------------------------------------------------------ */
-/* Custom cursor (created once, persists across page swaps)            */
-/* ------------------------------------------------------------------ */
 /* the hero's looping animations rest while it is off screen */
 let heroWatch: IntersectionObserver | null = null;
 function initHeroIdle() {
@@ -45,73 +42,6 @@ function boxOf(el: Element) {
   const r = el.getBoundingClientRect();
   boxes.set(el, { t: now, r });
   return r;
-}
-
-let cursorReady = false;
-
-function initCursor() {
-  if (cursorReady || reduced || !finePointer) return;
-  const root = document.querySelector<HTMLElement>('.cursor');
-  const label = root?.querySelector<HTMLElement>('.cursor-text');
-  if (!root || !label) return;
-  cursorReady = true;
-  html.classList.add('has-cursor');
-
-  const shape = root.querySelector<HTMLElement>('.cursor-shape');
-
-  // a short expo glide: close behind the pointer, never lagging it
-  const mx = gsap.quickTo(root, 'x', { duration: 0.32, ease: 'expo.out' });
-  const my = gsap.quickTo(root, 'y', { duration: 0.32, ease: 'expo.out' });
-
-  // the ball stretches along its direction of travel and settles back to a circle when it stops
-  if (shape) {
-    let px = 0, py = 0, stretch = 0, angle = 0;
-    gsap.ticker.add(() => {
-      const x = gsap.getProperty(root, 'x') as number, y = gsap.getProperty(root, 'y') as number;
-      const vx = x - px, vy = y - py; px = x; py = y;
-      const speed = Math.hypot(vx, vy);
-      const sticking = root.classList.contains('is-stick') || root.classList.contains('is-label');
-      const target = sticking ? 0 : Math.min(speed / 60, 0.35);
-      if (target === 0 && stretch < 0.002) { if (stretch !== 0) { stretch = 0; shape.style.transform = ''; } return; } // at rest: nothing to write
-      stretch += (target - stretch) * 0.25;
-      if (speed > 0.5) angle = Math.atan2(vy, vx) * 180 / Math.PI;
-      shape.style.transform = `rotate(${angle}deg) scale(${1 + stretch}, ${1 - stretch * 0.6})`;
-    });
-  }
-
-  // round icon buttons (search, theme, menu) catch the ball: it sits on their centre and covers them
-  const stickSel = '.theme, .menu-btn, .kbtn, [data-cursor-stick]';
-
-  let shown = false;
-  window.addEventListener('mousemove', (e) => {
-    if (!shown) { shown = true; gsap.set(root, { x: e.clientX, y: e.clientY }); gsap.to(root, { opacity: 1, duration: 0.3 }); }
-    const t = e.target as HTMLElement | null;
-    const stick = t?.closest<HTMLElement>(stickSel);
-    const r = stick ? boxOf(stick) : null;
-    if (stick && r && r.width <= 64) {
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      mx(cx + (e.clientX - cx) * 0.2); my(cy + (e.clientY - cy) * 0.2);
-      root.style.setProperty('--stick', String((Math.max(r.width, r.height) + 6) / 48));
-      root.classList.add('is-stick');
-    } else {
-      mx(e.clientX); my(e.clientY);
-      root.classList.remove('is-stick');
-    }
-    const labelTarget = t?.closest<HTMLElement>('[data-cursor]');
-    const hoverTarget = t?.closest('a, button, summary, [data-magnetic]');
-    if (labelTarget && labelTarget.dataset.cursor) {
-      label.textContent = labelTarget.dataset.cursor;
-      root.classList.add('is-label');
-      root.classList.remove('is-hover');
-    } else {
-      root.classList.remove('is-label');
-      root.classList.toggle('is-hover', !!hoverTarget && !stick);
-    }
-  }, { passive: true });
-  window.addEventListener('mousedown', () => root.classList.add('is-down'));
-  window.addEventListener('mouseup', () => root.classList.remove('is-down'));
-  document.addEventListener('mouseleave', () => gsap.to(root, { opacity: 0, duration: 0.3 }));
-  document.addEventListener('mouseenter', () => gsap.to(root, { opacity: 1, duration: 0.3 }));
 }
 
 /* ------------------------------------------------------------------ */
@@ -546,11 +476,9 @@ function initCopy() {
       e.preventDefault();
       try {
         await navigator.clipboard.writeText(el.dataset.copy!);
-        const prev = el.dataset.cursor;
-        el.dataset.cursor = 'Copied';
         const note = el.querySelector<HTMLElement>('[data-copy-note]');
         if (note) { note.textContent = 'copied to clipboard'; note.classList.add('is-on'); }
-        setTimeout(() => { if (prev) el.dataset.cursor = prev; note?.classList.remove('is-on'); }, 1600);
+        setTimeout(() => note?.classList.remove('is-on'), 1600);
       } catch { location.href = el.getAttribute('href') || '#'; }
     });
   });
@@ -588,7 +516,7 @@ function initLightbox() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Scaled live-page frames and cursor handling over iframes            */
+/* Scaled live-page frames                                             */
 /* ------------------------------------------------------------------ */
 function initFrames() {
   const coarse = matchMedia('(pointer: coarse), (max-width: 860px)').matches;
@@ -612,14 +540,6 @@ function initFrames() {
     new ResizeObserver(set).observe(el);
     if (lazy) lazy.observe(el);
     else { const f = el.querySelector<HTMLIFrameElement>('iframe[data-src]'); if (f) f.src = f.dataset.src!; }
-  });
-  const root = document.querySelector<HTMLElement>('.cursor');
-  if (!root) return;
-  document.querySelectorAll<HTMLElement>('[data-cursor-hide]').forEach((el) => {
-    if (el.dataset.boundCursor) return;
-    el.dataset.boundCursor = '1';
-    el.addEventListener('mouseenter', () => gsap.to(root, { opacity: 0, duration: 0.25 }));
-    el.addEventListener('mouseleave', () => gsap.to(root, { opacity: 1, duration: 0.25 }));
   });
 }
 
@@ -908,7 +828,6 @@ function boot() {
   initHoverPreview();
   initMenu();
   initLenis();
-  initCursor();
   initTheme();
   initCopy();
   initLightbox();

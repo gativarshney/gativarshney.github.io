@@ -13,7 +13,7 @@ const rest = badges.filter((b) => b.slug !== 'knight').sort((a, b) => b.date.loc
 const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 <div class:list={['lc', { wide }]}>
-  <a class="knight" href={site.links.leetcode} target="_blank" rel="noopener" data-cursor="Open" data-tilt="4">
+  <a class="knight" href={site.links.leetcode} target="_blank" rel="noopener" data-tilt="4">
     <span class="kb"><Image src={knight} alt="LeetCode Knight badge" width={120} height={120} /></span>
     <span class="kt">
       <span class="eyebrow">LeetCode · as of Dec 2026</span>

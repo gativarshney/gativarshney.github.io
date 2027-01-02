@@ -31,7 +31,7 @@ const roles = [...milestones].reverse();
     </div>
     <ul class="studies" data-reveal-group="0.08">
       {workStudies.map((w, i) => (
-        <li><a href={w.href} data-cursor="Open"><span class="mono n">0{i + 1}</span><span class="t display">{w.title}</span><span class="d"><span class="k mono">{w.kicker}</span>{w.summary}</span><span class="arr display">→</span></a></li>
+        <li><a href={w.href}><span class="mono n">0{i + 1}</span><span class="t display">{w.title}</span><span class="d"><span class="k mono">{w.kicker}</span>{w.summary}</span><span class="arr display">→</span></a></li>
       ))}
     </ul>
   </section>

@@ -14,7 +14,7 @@ const { src, alt, title, meta, verify, compact = false } = Astro.props;
 const full = await getImage({ src, width: 2000, format: 'webp', quality: 82 });
 ---
 <figure class:list={['cert', { compact }]}>
-  <button type="button" class="cert-btn" data-lightbox={full.src} data-lightbox-alt={alt} data-lightbox-caption={`${title}${meta ? ' · ' + meta : ''}`} data-cursor="View" aria-label={`View certificate: ${title}`}>
+  <button type="button" class="cert-btn" data-lightbox={full.src} data-lightbox-alt={alt} data-lightbox-caption={`${title}${meta ? ' · ' + meta : ''}`} aria-label={`View certificate: ${title}`}>
     <Image src={src} alt={alt} widths={[480, 800, 1200]} sizes={compact ? '(max-width: 860px) 60vw, 22vw' : '(max-width: 860px) 92vw, 44vw'} loading="lazy" />
     <span class="sheen" aria-hidden="true"></span>
     <span class="zoom mono" aria-hidden="true">View</span>

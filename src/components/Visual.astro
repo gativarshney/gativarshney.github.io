@@ -90,7 +90,7 @@ const { kind } = Astro.props;
 {kind === 'cidx' && (
   <>
     <Preview url={site.links.cidxSite} title="The cidx website, live" live gate image={cidxSite} alt="The cidx website: a local code index for AI coding agents" ratio="16 / 10" />
-    <a class="panel pypi" href={site.links.cidxPypi} target="_blank" rel="noopener" data-cursor="Open" data-tilt="2">
+    <a class="panel pypi" href={site.links.cidxPypi} target="_blank" rel="noopener" data-tilt="2">
       <div>
         <p class="eyebrow">Install from PyPI</p>
         <pre>pip install --pre cidx</pre>

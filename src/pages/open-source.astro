@@ -76,7 +76,7 @@ const orgLogos: Record<string, { src: typeof opLogo; tone: 'op' | 'white'; scale
           <ul class="prs" data-reveal-group="0.06">
             {g.prs.map((p) => (
               <li>
-                <a href={p.href} target="_blank" rel="noopener" class="pr" data-cursor="Open">
+                <a href={p.href} target="_blank" rel="noopener" class="pr">
                   <span class:list={['pill', 'mono', p.state]}>{p.state}</span>
                   <span class="mono num">#{p.n}</span>
                   <span class="pt">{p.title}</span>
