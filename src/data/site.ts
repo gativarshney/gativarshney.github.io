@@ -293,13 +293,14 @@ export const studies: Entry[] = [...projects, ...workStudies];
 /* new organisation: add its repo to PR['repo'] and repoNames, then a   */
 /* group with `org`. Groups without `org` belong to OpenPrinting.       */
 /* ------------------------------------------------------------------ */
-export type PR = { n: number; title: string; href: string; state: 'merged' | 'open' | 'reviewed'; repo: 'production' | 'staging' | 'libcupsfilters' | 'libpdfrip' | 'adk-python' };
+export type PR = { n: number; title: string; href: string; state: 'merged' | 'open' | 'reviewed'; repo: 'production' | 'staging' | 'libcupsfilters' | 'libpdfrip' | 'adk-python' | 'gbench' };
 export const repoNames: Record<PR['repo'], string> = {
   production: 'OpenPrinting/openprinting.github.io',
   staging: 'staging → production',
   libcupsfilters: 'OpenPrinting/libcupsfilters',
   libpdfrip: 'OpenPrinting/libpdfrip',
   'adk-python': 'google/adk-python',
+  gbench: 'google-deepmind/gbench',
 };
 export const prGroups: { org?: string; area: string; when: string; note: string; prs: PR[]; gsoc?: boolean; link?: { l: string; h: string }; shot?: 'search' | 'home' }[] = [
   {
@@ -408,6 +409,15 @@ export const prGroups: { org?: string; area: string; when: string; note: string;
     note: 'A mistyped config path could turn a failing agent eval into a passing one. This makes it an error.',
     prs: [
       { n: 9166, title: 'fix(eval): reject a missing --config_file_path', href: 'https://github.com/google/adk-python/pull/9166', state: 'open', repo: 'adk-python' },
+    ],
+  },
+  {
+    org: 'Google DeepMind',
+    area: 'gbench, benchmarks for Gemma',
+    when: 'Jan 2027',
+    note: 'A wrong number could score as correct: −5 passed when the answer was 5. This makes it fail.',
+    prs: [
+      { n: 357, title: 'fix(custom_jsonl): stop a number gold from passing inside another number', href: 'https://github.com/google-deepmind/gbench/pull/357', state: 'open', repo: 'gbench' },
     ],
   },
 ];
