@@ -33,7 +33,7 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Work', href: '/work/' },
+  { label: 'Experience', href: '/work/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Open Source', href: '/open-source/' },
   { label: 'Writing', href: '/writing/' },

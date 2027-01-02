@@ -82,6 +82,7 @@ const path = Astro.url.pathname;
   .site-header.menu-open .menu-btn span:first-child { transform: translateY(3.25px) rotate(45deg); }
   .site-header.menu-open .menu-btn span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
   .mobile { display: none; }
+  @media (max-width: 920px) { .bar > nav a { padding: 9px 9px; } }
   @media (max-width: 860px) {
     .bar { grid-template-columns: 1fr auto; height: 64px; }
     .bar > nav { display: none; }
