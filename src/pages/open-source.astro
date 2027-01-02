@@ -8,6 +8,8 @@ import Logo from '@/components/Logo.astro';
 import { site, prOrgs, repoNames } from '@/data/site';
 import opLogo from '@/assets/logos/openprinting.png';
 import lfLogo from '@/assets/logos/linuxfoundation.png';
+import googleLogo from '@/assets/logos/google.png';
+import deepmindLogo from '@/assets/logos/google-deepmind.png';
 import gsocLogo from '@/assets/logos/gsoc.svg';
 import searchSnap from '@/assets/previews/openprinting-search.jpg';
 import homeSnap from '@/assets/previews/openprinting-home-light.jpg';
@@ -15,6 +17,12 @@ import wocCert from '@/assets/certs/woc-5.jpg';
 import gsocCert from '@/assets/certs/gsoc-2026.jpg';
 
 
+// one logo per organisation in prOrgs; an organisation without one just shows its name
+const orgLogos: Record<string, { src: typeof opLogo; tone: 'op' | 'white'; scale?: number }> = {
+  OpenPrinting: { src: opLogo, tone: 'op' },
+  Google: { src: googleLogo, tone: 'white', scale: 0.66 },
+  'Google DeepMind': { src: deepmindLogo, tone: 'white', scale: 0.66 },
+};
 ---
 <Base title="Open Source" image="/og/open-source.png" description="Gati Varshney’s open source pull requests, by project and status: OpenPrinting (The Linux Foundation), GSoC 2026, Google’s ADK and Google DeepMind’s gbench.">
   <section class="wrap head">
@@ -45,10 +53,10 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
       <p data-reveal="0.15">30+ merged at OpenPrinting through maintainer review. Each one links to GitHub.</p>
     </div>
     <ul class="orgnav mono" data-reveal>
-      {prOrgs.map((o) => <li><a href={`#${o.id}`}>{o.name}<span>{o.status}</span></a></li>)}
+      {prOrgs.map((o) => <li><a href={`#${o.id}`}>{orgLogos[o.name] && <Logo {...orgLogos[o.name]} alt="" size={28} />}{o.name}<span>{o.status}</span></a></li>)}
     </ul>
     {prOrgs.map((o) => (<>
-    <h3 class="orgname display" id={o.id}>{o.name}</h3>
+    <h3 class="orgname display" id={o.id}>{orgLogos[o.name] && <Logo {...orgLogos[o.name]} alt="" size={56} />}{o.name}</h3>
     <div class="prgroups">
       {o.groups.map((g, i) => (
         <div class="prg" data-reveal>
@@ -130,10 +138,10 @@ import gsocCert from '@/assets/certs/gsoc-2026.jpg';
   .cap { margin-top: 10px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 
   .orgnav { display: flex; flex-wrap: wrap; gap: 10px; }
-  .orgnav a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px; border: 1px solid var(--hair); border-radius: 999px; font-size: 13px; transition: border-color 0.4s, background-color 0.4s; }
+  .orgnav a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px 0 10px; border: 1px solid var(--hair); border-radius: 999px; font-size: 13px; transition: border-color 0.4s, background-color 0.4s; }
   .orgnav a:hover { border-color: var(--hair-strong); background: var(--bg-2); }
   .orgnav span { color: var(--ink-2); font-size: 12px; }
-  .orgname { font-size: clamp(30px, 3.4vw, 46px); margin: 56px 0 20px; scroll-margin-top: 110px; }
+  .orgname { display: flex; align-items: center; gap: 16px; font-size: clamp(30px, 3.4vw, 46px); margin: 56px 0 20px; scroll-margin-top: 110px; }
   .prgroups { display: grid; gap: 0; border-top: 1px solid var(--hair); }
   .prg { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; padding: 32px 0; border-bottom: 1px solid var(--hair); }
   .prg h4 { font-size: 24px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 8px; }
